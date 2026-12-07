@@ -22,7 +22,7 @@
   
 A Fully Modular and Efficient Bot <br>
   
-[![Deploy](https://www.herokucdn.com/deploy/button.png)](https://heroku.com/deploy?template=https://github.com/Pain77/Tengen-Uzui)
+[![Deploy](https://www.herokucdn.com/deploy/button.png)](https://heroku.com/deploy?template=https://github.com/festverse/Tengen-Revived)
 
 
 
