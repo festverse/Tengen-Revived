@@ -1,83 +1,43 @@
-/** @format */
+﻿import MessageHandler from '../../Handlers/MessageHandler';
+import BaseCommand from '../../lib/BaseCommand';
+import { NsfwAnimeCategory, sendNsfwCategoryReply } from '../../lib/ExternalFeeds';
+import WAClient from '../../lib/WAClient';
+import { IParsedArgs, ISimplifiedMessage } from '../../typings';
 
-import MessageHandler from "../../Handlers/MessageHandler";
-import BaseCommand from "../../lib/BaseCommand";
-import WAClient from "../../lib/WAClient";
-import { IParsedArgs, ISimplifiedMessage } from "../../typings";
-import axios from "axios";
-import request from "../../lib/request";
-import { MessageType } from "@adiwajshing/baileys";
-// import { MessageType, Mimetype } from '@adiwajshing/baileys'
+const OPTIONS = ['yuri', 'lewdkemo', 'hentai', 'erofeet', 'tits', 'trap'] as const;
 
 export default class Command extends BaseCommand {
 	constructor(client: WAClient, handler: MessageHandler) {
 		super(client, handler, {
-			command: "nsfwpaper",
+			command: 'nsfwpaper',
 			description: `NSFW Paper ;)\nType ${client.config.prefix}npaper to check all available options`,
-			aliases: ["npaper", "np"],
-			category: "nsfw",
+			aliases: ['npaper', 'np'],
+			category: 'nsfw',
 			usage: `${client.config.prefix}nsfwpaper [option]`,
 			baseXp: 20,
 		});
 	}
 
-	run = async (
-		M: ISimplifiedMessage,
-		{ joined }: IParsedArgs
-	): Promise<void> => {
-		// consider neko and kitsune in furry
-		const char = ["yuri", "lewdkemo", "hentai", "erofeet", "tits", "trap"];
-		const tengen = joined.trim().split(" ")[0].toLowerCase();
-		let text = "";
-		char.map((c) => {
-			text += `🎈${c.charAt(0).toUpperCase() + c.slice(1)}\n\n`;
-			// index % 4 === 3 ? (text += '\n') : (text += ' '.repeat(10 - c.length))
-		});
-		if (!tengen)
-			return void M.reply(
-				`*🍑 NSFW OPTIONS 🍑*\n\n${text}Use ${this.client.config.prefix}nsfwpaper (option) to get NSFW content\nExample: ${this.client.config.prefix}nsfwpaper hentai`
+	run = async (M: ISimplifiedMessage, { joined }: IParsedArgs): Promise<void> => {
+		const option = joined.trim().split(/\s+/)[0].toLowerCase();
+		if (!option) {
+			const list = OPTIONS.map((c) => `🎈 ${c.charAt(0).toUpperCase() + c.slice(1)}`).join(
+				'\n'
 			);
-		if (!char.includes(tengen))
-			return void M.reply(
-				`Ahh invalid option 🐱!\nUse ${this.client.config.prefix}nsfwpaper to see all available options`
-			);
-
-		// fetch result of https://nekos.life/api/v2/img/ from the API using axios
-		const { data } = await axios.get(
-			`https://nekos.life/api/v2/img/${tengen}`
-		);
-		if (!(await this.client.getGroupData(M.from)).nsfw)
-			return void M.reply(
-				`This is not a NSFW group, Type !act nsfw to enable it 🎈`
-			);
-		const buffer = await request.buffer(data.url).catch((e) => {
-			return void M.reply(e.message);
-		});
-		while (true) {
-			try {
-				M.reply(
-					buffer || "Could not fetch image. Please try again later",
-					MessageType.image,
-					undefined,
-					undefined,
-					`_*🍑 hear we go again*_\n`,
-					undefined
-				).catch((e) => {
-					console.log(
-						`This Error occurs when an image is sent via M.reply()\n Child Catch Block : \n${e}`
-					);
-					// console.log('Failed')
-					M.reply(`Could not fetch image. Here's the URL: ${data.url}`);
-				});
-				break;
-			} catch (e) {
-				// console.log('Failed2')
-				M.reply(`Could not fetch image. Here's the URL : ${data.url}`);
-				console.log(
-					`This Error occurs when an image is sent via M.reply()\n Parent Catch Block : \n${e}`
-				);
-			}
+			return void (await M.reply(
+				`*🍑 NSFW OPTIONS 🍑*\n\n${list}\n\nUse ${this.client.config.prefix}nsfwpaper (option) to get NSFW content\nExample: ${this.client.config.prefix}nsfwpaper hentai`
+			));
 		}
-		return void null;
+		if (!OPTIONS.includes(option as (typeof OPTIONS)[number])) {
+			return void (await M.reply(
+				`Ahh invalid option 🐱!\nUse ${this.client.config.prefix}nsfwpaper to see all available options`
+			));
+		}
+		await sendNsfwCategoryReply(
+			this.client,
+			M,
+			option as NsfwAnimeCategory,
+			`_*🍑 here we go again*_`
+		);
 	};
 }

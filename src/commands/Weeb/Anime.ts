@@ -1,89 +1,88 @@
-import MessageHandler from "../../Handlers/MessageHandler";
-import BaseCommand from "../../lib/BaseCommand";
-import WAClient from "../../lib/WAClient";
-import { IParsedArgs, ISimplifiedMessage } from "../../typings";
-import { Anime } from "mailist";
-import request from "../../lib/request";
-import { MessageType } from "@adiwajshing/baileys";
-import malScraper from "mal-scraper";
+﻿import MessageHandler from '../../Handlers/MessageHandler';
+import BaseCommand from '../../lib/BaseCommand';
+import { pickBestAniListMedia } from '../../lib/ExternalFeeds';
+import WAClient from '../../lib/WAClient';
+import { IParsedArgs, ISimplifiedMessage } from '../../typings';
+import { Anime } from 'mailist';
+import request from '../../lib/request';
+import { MessageType } from '../../lib/BaileysCompat';
+import malScraper from 'mal-scraper';
+
+interface IMailistAnimeItem {
+	title?: { romaji?: string; english?: string; userPreferred?: string };
+	format?: string;
+	status?: string;
+	genres?: string[];
+	startDate?: { day?: number; month?: number; year?: number };
+	season?: string;
+	duration?: number;
+	isAdult?: boolean;
+	coverImage?: { large?: string };
+	siteUrl?: string;
+	description?: string;
+}
 
 export default class Command extends BaseCommand {
 	constructor(client: WAClient, handler: MessageHandler) {
 		super(client, handler, {
-			command: "anime",
+			command: 'anime',
 			description: `Gives you the data of the given anime from MyAnimeList.`,
-			aliases: ["ani", "a"],
-			category: "weeb",
+			aliases: ['ani', 'a'],
+			category: 'weeb',
 			usage: `${client.config.prefix}anime [title]`,
 			baseXp: 50,
 		});
 	}
 
-	run = async (
-		M: ISimplifiedMessage,
-		{ joined }: IParsedArgs
-	): Promise<void> => {
-		if (!joined)
-			return void (await M.reply(`Give me an anime title to search, Baka!`));
+	run = async (M: ISimplifiedMessage, { joined }: IParsedArgs): Promise<void> => {
+		if (!joined) return void (await M.reply(`Give me an anime title to search, Baka!`));
 		const tengen = joined.trim();
-		const anime = await malScraper
-			.getInfoFromName(tengen)
-			// eslint-disable-next-line @typescript-eslint/no-explicit-any
-			.catch((err: any) => {
-				return void M.reply(`Couldn't find any matching anime.`);
-			});
 		const client = new Anime();
-		// eslint-disable-next-line @typescript-eslint/no-explicit-any
-		const ani = await client.anime(tengen).catch((err: any) => {
-			return void M.reply(`Couldn't find any matching anime.`);
-		});
-		let text = "";
-		text += `🎀 *Title: ${ani.data.anime.results[0].title.romaji}*\n`;
-		text += `🎋 *Format: ${ani.data.anime.results[0].format}*\n`;
-		text += `📈 *Status: ${ani.data.anime.results[0].status}*\n`;
-		text += `💮 *Genres: ${ani.data.anime.results[0].genres.join(", ")}*\n`;
-		text += `✨ *Based on: ${anime.source}*\n`;
-		text += `📍 *Studios: ${anime.studios.join(", ")}*\n`;
-		text += `🍥 *Producers: ${anime.producers.join(", ")}*\n`;
-		text += `🔅 *Premiered on: ${ani.data.anime.results[0].startDate.day}-${ani.data.anime.results[0].startDate.month}-${ani.data.anime.results[0].startDate.year}*\n`;
-		text += `🎐 *Season: ${ani.data.anime.results[0].season}*\n`;
-		text += `🌟 *Score: ${anime.score}*\n`;
-		text += `💎 *Rating: ${anime.rating}*\n`;
-		text += `🏅 *Rank: ${anime.ranked}*\n`;
-		text += `💫 *Popularity: ${anime.popularity}*\n`;
-		text += `🎗 *Duration: ${ani.data.anime.results[0].duration}min/episode*\n`;
-		text += `🚫 *Eechi: ${ani.data.anime.results[0].isAdult}*\n\n`;
-		text += `♦️ *Trailer: ${anime.trailer}*\n\n`;
-		text += `🌐 *URL: ${anime.url}*\n\n`;
-		text += `❄ *Description:* ${anime.synopsis}`;
-		const buffer = await request.buffer(ani.data.anime.results[0].coverImage.large).catch((e) => {
-			return void M.reply(e.message);
-		});
-		while (true) {
-			try {
-				M.reply(
-					buffer || "✖ An error occurred. Please try again later.",
-					MessageType.image,
-					undefined,
-					undefined,
-					`${text}`,
-					undefined
-				).catch((e) => {
-					console.log(
-						`This error occurs when an image is sent via M.reply()\n Child Catch Block : \n${e}`
-					);
-					// console.log('Failed')
-					M.reply(`✖ An error occurred. Please try again later.`);
-				});
-				break;
-			} catch (e) {
-				// console.log('Failed2')
-				M.reply(`✖ An error occurred. Please try again later.`);
-				console.log(
-					`This error occurs when an image is sent via M.reply()\n Parent Catch Block : \n${e}`
-				);
-			}
+		const [malResult, aniResult] = await Promise.allSettled([
+			malScraper.getInfoFromName(tengen),
+			client.anime(tengen),
+		]);
+		const anime = malResult.status === 'fulfilled' ? malResult.value : null;
+		const rawResults: IMailistAnimeItem[] =
+			aniResult.status === 'fulfilled' ? aniResult.value?.data?.anime?.results || [] : [];
+		const picked = pickBestAniListMedia(rawResults, tengen, 'TV');
+		if (!anime && !picked) {
+			return void (await M.reply(`Couldn't find any matching anime.`));
 		}
-		return void null;
+
+		const titleText = picked?.title?.romaji || picked?.title?.english || anime?.title || tengen;
+		const premiered = picked?.startDate?.year
+			? `${picked.startDate.day || '?'}-${picked.startDate.month || '?'}-${picked.startDate.year}`
+			: anime?.premiered || 'Unknown';
+
+		let text = '';
+		text += `🎀 *Title: ${titleText}*\n`;
+		text += `🎋 *Format: ${picked?.format || anime?.type || 'Unknown'}*\n`;
+		text += `📈 *Status: ${picked?.status || anime?.status || 'Unknown'}*\n`;
+		text += `💮 *Genres: ${(picked?.genres || anime?.genres || []).join(', ') || 'None'}*\n`;
+		text += `✨ *Based on: ${anime?.source || 'Unknown'}*\n`;
+		text += `📍 *Studios: ${(anime?.studios || []).join(', ') || 'Unknown'}*\n`;
+		text += `🍥 *Producers: ${(anime?.producers || []).join(', ') || 'Unknown'}*\n`;
+		text += `🔅 *Premiered on: ${premiered}*\n`;
+		text += `🎐 *Season: ${picked?.season || 'Unknown'}*\n`;
+		text += `🌟 *Score: ${anime?.score || 'N/A'}*\n`;
+		text += `💎 *Rating: ${anime?.rating || 'N/A'}*\n`;
+		text += `🏅 *Rank: ${anime?.ranked || 'N/A'}*\n`;
+		text += `💫 *Popularity: ${anime?.popularity || 'N/A'}*\n`;
+		text += `🎗 *Duration: ${picked?.duration ? `${picked.duration}min/episode` : anime?.duration || 'Unknown'}*\n`;
+		text += `🚫 *Eechi: ${picked?.isAdult ?? false}*\n\n`;
+		text += `♦️ *Trailer: ${anime?.trailer || 'None'}*\n\n`;
+		text += `🌐 *URL: ${picked?.siteUrl || anime?.url || ''}*\n\n`;
+		text += `❄ *Description:* ${anime?.synopsis || picked?.description || ''}`;
+
+		const imgUrl = picked?.coverImage?.large || anime?.picture || '';
+		const buffer = imgUrl ? await request.buffer(imgUrl).catch(() => null) : null;
+		if (buffer) {
+			await M.reply(buffer, MessageType.image, undefined, undefined, text, undefined).catch(
+				() => M.reply(text)
+			);
+			return;
+		}
+		await M.reply(text);
 	};
 }

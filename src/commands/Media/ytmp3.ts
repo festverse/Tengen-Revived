@@ -1,54 +1,43 @@
-import { MessageType } from '@adiwajshing/baileys'
-import request from '../../lib/request'
-import MessageHandler from '../../Handlers/MessageHandler'
-import BaseCommand from '../../lib/BaseCommand'
-import WAClient from '../../lib/WAClient'
-import { IParsedArgs, ISimplifiedMessage } from '../../typings'
-import axios from 'axios'
+﻿import MessageHandler from '../../Handlers/MessageHandler';
+import { MessageType } from '../../lib/BaileysCompat';
+import BaseCommand from '../../lib/BaseCommand';
+import WAClient from '../../lib/WAClient';
+import YT from '../../lib/YT';
+import { IParsedArgs, ISimplifiedMessage } from '../../typings';
 
 export default class Command extends BaseCommand {
-    constructor(client: WAClient, handler: MessageHandler) {
-        super(client, handler, {
-            command: 'ytmp3',
-            aliases: ['mp3'],
-            description: 'Download video from yt ',
-            category: 'media',
-            dm: true,
-            usage: `${client.config.prefix}ytmp3 [name]`
-        })
-    }
-    // static count = 0
-    run = async (M: ISimplifiedMessage, { joined }: IParsedArgs): Promise<void> => {
-        
-        if (!joined) return void M.reply('Give the link of the video you want to download!')
-        const tengen = joined.trim()
-        console.log(tengen)
-        const { data } = await axios.get(`https://api-xcoders.xyz/api/ytmp3?url=${tengen}&apikey=FGcAgL8c`)
-        if ((data as { error: string }).error) return void (await M.reply('Sorry, couldn\'t find'))
-        const buffer = await request.buffer(data.result[0].url).catch((e) => {
-            return void M.reply(e.message)
-        })
-        while (true) {
-            try {
-                M.reply(
-                    buffer || '✖️ Something went wrong, please try again later ✖️',
-                    MessageType.video,
-                    undefined,
-                    undefined,
-                    `_*Here you go 🐱🌸*_\n`,
-                    undefined
-                ).catch((e) => {
-                    console.log(`This error occurs when an image is sent via M.reply()\n Child Catch Block : \n${e}`)
-                    // console.log('Failed')
-                    M.reply(`✖️ Something went wrong, please try again later ✖️`)
-                })
-                break
-            } catch (e) {
-                // console.log('Failed2')
-                M.reply(`✖️ Something went wrong, please try again later ✖️`)
-                console.log(`This error occurs when an image is sent via M.reply()\n Parent Catch Block : \n${e}`)
-            }
-        }
-        return void null
-    }
+	constructor(client: WAClient, handler: MessageHandler) {
+		super(client, handler, {
+			command: 'ytmp3',
+			aliases: ['mp3'],
+			description: 'Download audio from YouTube URL or search query.',
+			category: 'media',
+			dm: true,
+			usage: `${client.config.prefix}ytmp3 [YouTube URL or song name]`,
+		});
+	}
+
+	run = async (M: ISimplifiedMessage, { joined }: IParsedArgs): Promise<void> => {
+		if (!joined)
+			return void M.reply('Give the link or title of the YouTube video you want as MP3!');
+		const term = joined.trim();
+		let targetUrl = M.urls.find((u) => /youtube\.com|youtu\.be/i.test(u)) || term;
+
+		let audio = new YT(targetUrl, 'audio');
+		if (!audio.validateURL()) {
+			const videos = await YT.search(term, 1);
+			if (!videos.length)
+				return void M.reply(`No matching YouTube videos found for *${term}*`);
+			targetUrl = videos[0].url;
+			audio = new YT(targetUrl, 'audio');
+		}
+
+		await M.reply('> ⏳ *Loading...* Please wait.');
+		try {
+			const buffer = await audio.getBuffer();
+			await M.reply(buffer, MessageType.audio);
+		} catch (err) {
+			await M.reply(`✖️ Failed to download audio: ${(err as Error).message}`);
+		}
+	};
 }

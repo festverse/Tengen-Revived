@@ -1,54 +1,25 @@
-import MessageHandler from '../../Handlers/MessageHandler'
-import BaseCommand from '../../lib/BaseCommand'
-import WAClient from '../../lib/WAClient'
-import { ISimplifiedMessage } from '../../typings'
-import akaneko from "akaneko";
-import request from "../../lib/request";
-import { MessageType } from "@adiwajshing/baileys";
-// import { MessageType, Mimetype } from '@adiwajshing/baileys'
+﻿import MessageHandler from '../../Handlers/MessageHandler';
+import { MessageType } from '../../lib/BaileysCompat';
+import BaseCommand from '../../lib/BaseCommand';
+import { fetchSfwAnimeImage } from '../../lib/ExternalFeeds';
+import WAClient from '../../lib/WAClient';
+import { ISimplifiedMessage } from '../../typings';
 
 export default class Command extends BaseCommand {
 	constructor(client: WAClient, handler: MessageHandler) {
 		super(client, handler, {
-			command: "rpaper",
-			description: `Will send you random anime wallpaper.`,
-			aliases: ["wallpaper"],
-			category: "weeb",
+			command: 'rpaper',
+			description: 'Will send you random anime wallpaper.',
+			aliases: ['rwpaper', 'animebg'],
+			category: 'weeb',
 			usage: `${client.config.prefix}rpaper`,
 			baseXp: 50,
 		});
 	}
 
 	run = async (M: ISimplifiedMessage): Promise<void> => {
-		const pain = await akaneko.wallpapers();
-		const buffer = await request.buffer(pain).catch((e) => {
-			return void M.reply(e.message);
-		});
-		while (true) {
-			try {
-				M.reply(
-					buffer || "Could not fetch image. Please try again later",
-					MessageType.image,
-					undefined,
-					undefined,
-					`_*Here you go 🐱🌸*_\n`,
-					undefined
-				).catch((e) => {
-					console.log(
-						`This Error occurs when an image is sent via M.reply()\n Child Catch Block : \n${e}`
-					);
-					// console.log('Failed')
-					M.reply(`Could not fetch image. Here's the URL: ${pain}`);
-				});
-				break;
-			} catch (e) {
-				// console.log('Failed2')
-				M.reply(`Could not fetch image. Here's the URL : ${pain}`);
-				console.log(
-					`This Error occurs when an image is sent via M.reply()\n Parent Catch Block : \n${e}`
-				);
-			}
-		}
-		return void null;
+		const res = await fetchSfwAnimeImage('wallpaper');
+		if (!res) return void (await M.reply('✖️ Could not fetch anime wallpaper right now.'));
+		await M.reply(res.buffer, MessageType.image, undefined, undefined, `_*Here you go 🐱🌸*_`);
 	};
 }

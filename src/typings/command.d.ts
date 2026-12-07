@@ -1,13 +1,11 @@
-import MessageHandler from '../Handlers/MessageHandler'
-import { WAClient } from '../lib/WAClient'
-import { IParsedArgs, ISimplifiedMessage } from "./";
+import MessageHandler from '../Handlers/MessageHandler';
+import WAClient from '../lib/WAClient';
+import { IParsedArgs, ISimplifiedMessage } from './';
+
 export interface ICommand {
 	client?: WAClient;
 	handler?: MessageHandler;
-	run(
-		M: ISimplifiedMessage,
-		parsedArgs: IParsedArgs
-	): Promise<void | never> | void | never;
+	run(M: ISimplifiedMessage, parsedArgs: IParsedArgs): Promise<void | never> | void | never;
 	config: {
 		adminOnly?: boolean;
 		aliases?: string[];
@@ -23,17 +21,17 @@ export interface ICommand {
 }
 
 export type TCategory =
-	| "coding"
-	| "dev"
-	| "fun"
-	| "games"
-	| "educative"
-	| "general"
-        | "logo"
-	| "media"
-	| "moderation"
-	| "nsfw"
-        | "privatecmd" 
-	| "utils"
-	| "weeb"
-	| "category";
+	| 'coding'
+	| 'dev'
+	| 'fun'
+	| 'games'
+	| 'educative'
+	| 'general'
+	| 'logo'
+	| 'media'
+	| 'moderation'
+	| 'nsfw'
+	| 'privatecmd'
+	| 'utils'
+	| 'weeb'
+	| 'category';

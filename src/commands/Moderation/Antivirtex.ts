@@ -1,23 +1,23 @@
-import MessageHandler from '../../Handlers/MessageHandler'
-import BaseCommand from '../../lib/BaseCommand'
-import WAClient from '../../lib/WAClient'
-import { ISimplifiedMessage } from '../../typings'
+import MessageHandler from '../../Handlers/MessageHandler';
+import BaseCommand from '../../lib/BaseCommand';
+import WAClient from '../../lib/WAClient';
+import { ISimplifiedMessage } from '../../typings';
 
 export default class Command extends BaseCommand {
-    constructor(client: WAClient, handler: MessageHandler) {
-        super(client, handler, {
-            adminOnly: true,
-            command: 'antivirtex',
-            aliases: ['antiv'],
-            description: 'spams antivirtex to make everything cooldown',
-            category: 'moderation',
-            usage: `${client.config.prefix}antivirtex`,
-            baseXp: 0
-        })
-    }
+	constructor(client: WAClient, handler: MessageHandler) {
+		super(client, handler, {
+			adminOnly: true,
+			command: 'antivirtex',
+			aliases: ['antiv'],
+			description: 'spams antivirtex to make everything cooldown',
+			category: 'moderation',
+			usage: `${client.config.prefix}antivirtex`,
+			baseXp: 0,
+		});
+	}
 
-    run = async (M: ISimplifiedMessage): Promise<void> => {
-        return void (await M.reply(`😀
+	run = async (M: ISimplifiedMessage): Promise<void> => {
+		return void (await M.reply(`😀
 
 
 
@@ -2578,6 +2578,6 @@ export default class Command extends BaseCommand {
 
 
 
-😀`))
-    }
+😀`));
+	};
 }

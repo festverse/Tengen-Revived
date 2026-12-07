@@ -1,54 +1,47 @@
-import { MessageType } from '@adiwajshing/baileys'
-import request from '../../lib/request'
-import MessageHandler from '../../Handlers/MessageHandler'
-import BaseCommand from '../../lib/BaseCommand'
-import WAClient from '../../lib/WAClient'
-import { IParsedArgs, ISimplifiedMessage } from '../../typings'
-import axios from 'axios'
+﻿import MessageHandler from '../../Handlers/MessageHandler';
+import { MessageType } from '../../lib/BaileysCompat';
+import BaseCommand from '../../lib/BaseCommand';
+import { fetchInstagramMedia } from '../../lib/ExternalFeeds';
+import WAClient from '../../lib/WAClient';
+import request from '../../lib/request';
+import { IParsedArgs, ISimplifiedMessage } from '../../typings';
 
 export default class Command extends BaseCommand {
-    constructor(client: WAClient, handler: MessageHandler) {
-        super(client, handler, {
-            command: 'ig',
-            aliases: ['ig'],
-            description: 'Download video from Instagram ',
-            category: 'media',
-            dm: true,
-            usage: `${client.config.prefix}ig [name]`
-        })
-    }
-    // static count = 0
-    run = async (M: ISimplifiedMessage, { joined }: IParsedArgs): Promise<void> => {
-        
-        if (!joined) return void M.reply('Give the link of the video you want to download!')
-        const pain = joined.trim()
-        console.log(pain)
-        const { data } = await axios.get(`https://api.zekais.com/igdl2?url=${pain}&apikey=CnXf9Ojs`)
-        if ((data as { error: string }).error) return void (await M.reply('Sorry, couldn\'t find'))
-        const buffer = await request.buffer(data.result[0].url).catch((e) => {
-            return void M.reply(e.message)
-        })
-        while (true) {
-            try {
-                M.reply(
-                    buffer || '✖️ Something went wrong, please try again later ✖️',
-                    MessageType.video,
-                    undefined,
-                    undefined,
-                    `_*Here you go 🐱🌸*_\n`,
-                    undefined
-                ).catch((e) => {
-                    console.log(`This error occurs when an image is sent via M.reply()\n Child Catch Block : \n${e}`)
-                    // console.log('Failed')
-                    M.reply(`✖️ Something went wrong, please try again later ✖️`)
-                })
-                break
-            } catch (e) {
-                // console.log('Failed2')
-                M.reply(`✖️ Something went wrong, please try again later ✖️`)
-                console.log(`This error occurs when an image is sent via M.reply()\n Parent Catch Block : \n${e}`)
-            }
-        }
-        return void null
-    }
+	constructor(client: WAClient, handler: MessageHandler) {
+		super(client, handler, {
+			command: 'ig',
+			aliases: ['igdl'],
+			description: 'Download video or media from an Instagram post/reel.',
+			category: 'media',
+			dm: true,
+			usage: `${client.config.prefix}ig [Instagram URL]`,
+		});
+	}
+
+	run = async (M: ISimplifiedMessage, { joined }: IParsedArgs): Promise<void> => {
+		const url = M.urls[0] || joined.trim();
+		if (!url)
+			return void M.reply(
+				'Give the link of the Instagram post or reel you want to download!'
+			);
+
+		const res = await fetchInstagramMedia(url);
+		if (res.error || !res.urls.length) {
+			return void M.reply(
+				res.error || "Sorry, couldn't extract media from that Instagram link."
+			);
+		}
+
+		for (const item of res.urls.slice(0, 5)) {
+			const buffer = await request.buffer(item.url).catch(() => null);
+			if (!buffer) continue;
+			await M.reply(
+				buffer,
+				item.type === 'video' ? MessageType.video : MessageType.image,
+				undefined,
+				undefined,
+				`_*Here you go 🐱🌸*_`
+			);
+		}
+	};
 }

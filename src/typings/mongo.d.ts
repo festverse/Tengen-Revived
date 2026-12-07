@@ -1,5 +1,5 @@
-import { Document, Model } from 'mongoose'
-import { IFeature, IGroup, IUser } from "./";
+import { Document, Model } from 'mongoose';
+import { IFeature, IGroup, ISession, IUser } from './';
 
 export interface IGroupModel extends IGroup, Document {}
 
@@ -21,5 +21,6 @@ export interface IDBModels {
 	user: Model<IUserModel>;
 	group: Model<IGroupModel>;
 	session: Model<ISessionModel>;
+	disabledcommands: Model<IDisabledCommandModel>;
 	feature: Model<IFeatureModel>;
 }

@@ -1,20 +1,20 @@
-/** @format */
+﻿/** @format */
 
-import MessageHandler from "../../Handlers/MessageHandler";
-import BaseCommand from "../../lib/BaseCommand";
-import WAClient from "../../lib/WAClient";
-import { ISimplifiedMessage } from "../../typings";
-import Canvacord from "canvacord";
-import { MessageType } from "@adiwajshing/baileys";
+import MessageHandler from '../../Handlers/MessageHandler';
+import BaseCommand from '../../lib/BaseCommand';
+import WAClient from '../../lib/WAClient';
+import { ISimplifiedMessage } from '../../typings';
+import Canvacord from 'canvacord';
+import { MessageType } from '../../lib/BaileysCompat';
 
 export default class Command extends BaseCommand {
 	constructor(client: WAClient, handler: MessageHandler) {
 		super(client, handler, {
-			command: "rank",
+			command: 'rank',
 			description: "Displays User's Stats",
-			category: "general",
+			category: 'general',
 			usage: `${client.config.prefix}rank [tag/quote]`,
-			aliases: ["stats"],
+			aliases: ['stats'],
 			baseXp: 10,
 		});
 	}
@@ -22,44 +22,44 @@ export default class Command extends BaseCommand {
 	run = async (M: ISimplifiedMessage): Promise<void> => {
 		if (M.quoted?.sender) M.mentioned.push(M.quoted.sender);
 		const user = M.mentioned[0] ? M.mentioned[0] : M.sender.jid;
-		let username = user === M.sender.jid ? M.sender.username : "";
+		let username = user === M.sender.jid ? M.sender.username : '';
 		if (!username) {
 			const contact = this.client.getContact(user);
-			username =
-				contact.notify || contact.vname || contact.name || user.split("@")[0];
+			username = contact.notify || contact.vname || contact.name || user.split('@')[0];
 		}
-		let pfp: string;
+		let pfp: string | Buffer;
 		try {
 			pfp = await this.client.getProfilePicture(user);
-		} catch (err) {
+		} catch {
 			M.reply(`Profile Picture not Accessible of ${username}`);
 			pfp =
-				"https://upload.wikimedia.org/wikipedia/commons/a/ac/Default_pfp.jpg";
+				this.client.assets.get('supp') ||
+				this.client.assets.get('404') ||
+				'https://i.pinimg.com/736x/50/58/b5/5058b5ee4be9c26120c137ef9158380a.jpg';
 		}
 		const exp = (await this.client.getUser(user)).Xp;
 		let role: string;
 		if (exp < 500) {
-			role = "🌸 Citizen";
+			role = '🌸 Citizen';
 		} else if (exp < 1000) {
-			role = "🔎 Cleric";
+			role = '🔎 Cleric';
 		} else if (exp < 2000) {
-			role = "🔮 Wizard";
+			role = '🔮 Wizard';
 		} else if (exp < 5000) {
-			role = "♦️ Mage";
+			role = '♦️ Mage';
 		} else if (exp < 10000) {
-			role = "🎯 Noble";
+			role = '🎯 Noble';
 		} else if (exp < 25000) {
-			role = "✨ Elite";
+			role = '✨ Elite';
 		} else if (exp < 50000) {
-			role = "🔶️ Ace";
+			role = '🔶️ Ace';
 		} else if (exp < 75000) {
-			role = "🌀 Hero";
+			role = '🌀 Hero';
 		} else if (exp < 100000) {
-			role = "💎 Supreme";
+			role = '💎 Supreme';
 		} else {
-			role = "❄️ Mystic";
+			role = '❄️ Mystic';
 		}
-		// eslint-disable-next-line @typescript-eslint/no-explicit-any
 		let level: number;
 		if (exp < 500) {
 			level = 1;
@@ -108,26 +108,18 @@ export default class Command extends BaseCommand {
 			.setAvatar(pfp)
 			.setCurrentXP(exp || 0)
 			.setRequiredXP(required)
-			.setStatus("online", true)
-			.setLevel(level, "Level:", true)
+			.setStatus('online', true)
+			.setLevel(level, 'Level:', true)
 			.setRank(0, `Role: ${role}`, true)
-			.setProgressBar("#e68e15", "COLOR")
-			.setOverlay("#000000")
+			.setProgressBar('#e68e15', 'COLOR')
+			.setOverlay('#000000')
 			.setUsername(username)
-			.setDiscriminator("0001")
-			.setBackground("COLOR", "#ffffff");
-		rank.build({}).then((rankcard) => {
-			const text = `🉐 *Username: ${username}*\n\n📈 *Level: ${level}*\n\n🎓 *Exp: ${
-				exp || 0
-			} / ${required}*\n\n🔰 *Role: ${role}*\n\n`;
-			M.reply(
-				rankcard,
-				MessageType.image,
-				undefined,
-				undefined,
-				text,
-				undefined
-			);
-		});
+			.setDiscriminator('0001')
+			.setBackground('COLOR', '#ffffff');
+		const rankcard = await rank.build({});
+		const text = `🉐 *Username: ${username}*\n\n📈 *Level: ${level}*\n\n🎓 *Exp: ${
+			exp || 0
+		} / ${required}*\n\n🔰 *Role: ${role}*\n\n`;
+		await M.reply(rankcard, MessageType.image, undefined, undefined, text);
 	};
 }

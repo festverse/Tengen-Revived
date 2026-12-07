@@ -1,17 +1,15 @@
 {
-  "compilerOptions": {            
-    "target": "ES6",                                
-    "module": "commonjs",                           
-    "lib": [
-      "ESNext"
-    ],                                   
-    "outDir": "./dist",                    
-    "strict": true,                                
-    "esModuleInterop": true,                        
-    "skipLibCheck": true,                          
-    "forceConsistentCasingInFileNames": true        
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "commonjs",
+    "moduleResolution": "node",
+    "lib": ["ES2022"],
+    "outDir": "./dist",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "resolveJsonModule": true
   },
-  "include": [
-    "src/**/*"
-  ]
+  "include": ["src/**/*"]
 }

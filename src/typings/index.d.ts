@@ -1,11 +1,11 @@
-import { WAGroupMetadata } from '@adiwajshing/baileys'
+import type { WAGroupMetadata, WAGroupParticipant } from '../lib/BaileysCompat';
 
-export * from './message'
-export * from './command'
-export * from './mongo'
+export * from './message';
+export * from './command';
+export * from './mongo';
+
 export interface IConfig {
 	name: string;
-	mods?: string[];
 	prefix: string;
 	session: string;
 	mods: string[];
@@ -21,7 +21,13 @@ export interface IParsedArgs {
 	joined: string;
 }
 
-export interface IExtendedGroupMetadata extends WAGroupMetadata {
+export interface IExtendedGroupParticipant extends WAGroupParticipant {
+	jid: string;
+	isAdmin: boolean;
+}
+
+export interface IExtendedGroupMetadata extends Omit<WAGroupMetadata, 'participants'> {
+	participants: IExtendedGroupParticipant[];
 	admins?: string[];
 }
 
@@ -56,10 +62,10 @@ export interface IFeature {
 }
 
 export interface IPackage {
-    description: string
-    dependencies: { [key: string]: string }
-    homepage: string
-    repository: {
-        url: string
-    }
+	description: string;
+	dependencies: { [key: string]: string };
+	homepage: string;
+	repository: {
+		url: string;
+	};
 }

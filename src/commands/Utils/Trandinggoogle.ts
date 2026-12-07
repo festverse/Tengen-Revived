@@ -1,53 +1,54 @@
-import { MessageType } from '@adiwajshing/baileys'
-import request from '../../lib/request'
-import MessageHandler from '../../Handlers/MessageHandler'
-import BaseCommand from '../../lib/BaseCommand'
-import WAClient from '../../lib/WAClient'
-import { IParsedArgs, ISimplifiedMessage } from '../../typings'
-import axios from 'axios'
+﻿import MessageHandler from '../../Handlers/MessageHandler';
+import { MessageType } from '../../lib/BaileysCompat';
+import BaseCommand from '../../lib/BaseCommand';
+import { fetchGoogleTrendsRSS, normalizeCountryCode } from '../../lib/ExternalFeeds';
+import WAClient from '../../lib/WAClient';
+import request from '../../lib/request';
+import { IParsedArgs, ISimplifiedMessage } from '../../typings';
 
 export default class Command extends BaseCommand {
-    constructor(client: WAClient, handler: MessageHandler) {
-        super(client, handler, {
-            command: 'trandinggoogle',
-            aliases: ['tg', 'tgg'],
-            description: 'Gives you the trending list of google ',
-            category: 'utils',
-            
-            usage: `${client.config.prefix}trandinggoogle [title]`
-        })
-    }
-    // static count = 0
-    run = async (M: ISimplifiedMessage, { joined }: IParsedArgs): Promise<void> => {
-        
-        if (!joined) return void M.reply('✖ Provide an item name to search, Baka!')
-        const tengen = joined.trim()
-        console.log(tengen)
-        const { data } = await axios.get(`https://api-xcoders.xyz/api/info/trend/google?country=${tengen}&apikey=Zl0clXuAbx`)
-        const buffer = await request.buffer(data.result.data[0].thumbnail).catch((e) => {
-            return void M.reply(e.message)
-        })
-        while (true) {
-            try {
-                M.reply(
-                    buffer || '✖ An error occurred. Please try again later',
-                    MessageType.image,
-                    undefined,
-                    undefined,
-                    `${data.result.massage}\n *(1)* ${data.result.data[0].title}\n ${data.result.data[0].url}\n\n*(2)* ${data.result.data[1].title}\n ${data.result.data[1].url}\n\n*(3)* ${data.result.data[2].title}\n ${data.result.data[2].url} `,
-                    undefined
-                ).catch((e) => {
-                    console.log(`This error occurs when an image is sent via M.reply()\n Child Catch Block : \n${e}`)
-                    // console.log('Failed')
-                    M.reply(`✖ An error occurred. Please try again later.`)
-                })
-                break
-            } catch (e) {
-                // console.log('Failed2')
-                M.reply(`✖ An error occurred. Please try again later.`)
-                console.log(`This error occurs when an image is sent via M.reply()\n Parent Catch Block : \n${e}`)
-            }
-        }
-        return void null
-    }
+	constructor(client: WAClient, handler: MessageHandler) {
+		super(client, handler, {
+			command: 'trandinggoogle',
+			aliases: ['tg', 'tgg', 'trendinggoogle'],
+			description: 'Gives you the trending searches on Google for a country.',
+			category: 'utils',
+			usage: `${client.config.prefix}trandinggoogle [country code e.g. US, IN, JP]`,
+		});
+	}
+
+	run = async (M: ISimplifiedMessage, { joined }: IParsedArgs): Promise<void> => {
+		const countryInput = joined.trim() || 'US';
+		const geo = normalizeCountryCode(countryInput, 'US');
+		try {
+			const trends = await fetchGoogleTrendsRSS(geo);
+			if (!trends.length) {
+				return void (await M.reply(`No trending searches returned for country *${geo}*.`));
+			}
+
+			const top = trends.slice(0, 5);
+			const lines = top.map(
+				(item, idx) =>
+					`*(${idx + 1})* ${item.title}${item.traffic ? ` (${item.traffic})` : ''}\n${item.url}`
+			);
+			const caption = `📈 *Google Trending Searches (${geo})*\n\n${lines.join('\n\n')}`;
+
+			const thumb = top.find((t) => t.picture)?.picture;
+			const buffer = thumb ? await request.buffer(thumb).catch(() => null) : null;
+			if (buffer) {
+				return void (await M.reply(
+					buffer,
+					MessageType.image,
+					undefined,
+					undefined,
+					caption
+				));
+			}
+			await M.reply(caption);
+		} catch (err) {
+			await M.reply(
+				`✖ Could not fetch Google Trends for *${geo}*: ${(err as Error).message}`
+			);
+		}
+	};
 }

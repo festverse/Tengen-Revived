@@ -1,50 +1,42 @@
-import MessageHandler from "../../Handlers/MessageHandler";
-import BaseCommand from "../../lib/BaseCommand";
-import WAClient from "../../lib/WAClient";
-import { IParsedArgs, ISimplifiedMessage } from "../../typings";
-import pokedex from "pokedex-promise-v2";
-import oakdexPokedex from "oakdex-pokedex";
-import request from "../../lib/request";
-import { MessageType } from "@adiwajshing/baileys";
+﻿import MessageHandler from '../../Handlers/MessageHandler';
+import BaseCommand from '../../lib/BaseCommand';
+import WAClient from '../../lib/WAClient';
+import { IParsedArgs, ISimplifiedMessage } from '../../typings';
+import pokedex from 'pokedex-promise-v2';
+import oakdexPokedex from 'oakdex-pokedex';
+import request from '../../lib/request';
+import { MessageType } from '../../lib/BaileysCompat';
 
 export default class Command extends BaseCommand {
 	constructor(client: WAClient, handler: MessageHandler) {
 		super(client, handler, {
-			command: "pokemon",
+			command: 'pokemon',
 			description: `Gives you the data of the given pokemon.`,
-			aliases: ["pkmn"],
-			category: "weeb",
+			aliases: ['pkmn'],
+			category: 'weeb',
 			usage: `${client.config.prefix}pokemon [name/id]`,
 			baseXp: 50,
 		});
 	}
 
-	run = async (
-		M: ISimplifiedMessage,
-		{ joined }: IParsedArgs
-	): Promise<void> => {
-			const name = joined.trim().split(" ")[0].toLowerCase();
-			if (!name)
-				return void M.reply(
-					`Type the name of the Pokemon to get information 🐱`
-				);
-			const pkmon = new pokedex();
-			const data = await pkmon.getPokemonByName(name).catch(() => null);
-			if (!data)
-				return void (await M.reply(`No such a Pokemon ✖️`));
-			const pkmn = await oakdexPokedex.findPokemon(data.id);
-			let text = "";
-			text += `💫 *Name: ${pkmn.names.en}*\n`;
-			text += `〽️ *Pokedex ID: ${data.id}*\n`;
-			text += `⚖ *Weight: ${pkmn.weight_eu}*\n`;
-			text += `🔆 *Height: ${pkmn.height_eu}*\n`;
-			text += `🌟 *Base Experience: ${data.base_experience}*\n`;
-			text += `📛 *Abilities: ${pkmn.abilities[0].name}, ${pkmn.abilities[1].name}*\n`;
-			text += `🎀 *Type:  ${pkmn.types}*\n`;
-			text += `📈 *Leveling Rate: ${pkmn.leveling_rate}*\n`;
-			text += `💮 *Colour: ${pkmn.color}*\n`;
-			if (pkmn.evolution_from !== null)
-				text += `🌸 *Evolved from: ${pkmn.evolution_from}*\n`;
+	run = async (M: ISimplifiedMessage, { joined }: IParsedArgs): Promise<void> => {
+		const name = joined.trim().split(' ')[0].toLowerCase();
+		if (!name) return void M.reply(`Type the name of the Pokemon to get information 🐱`);
+		const pkmon = new pokedex();
+		const data = await pkmon.getPokemonByName(name).catch(() => null);
+		if (!data) return void (await M.reply(`No such a Pokemon ✖️`));
+		const pkmn = await oakdexPokedex.findPokemon(data.id);
+		let text = '';
+		text += `💫 *Name: ${pkmn.names.en}*\n`;
+		text += `〽️ *Pokedex ID: ${data.id}*\n`;
+		text += `⚖ *Weight: ${pkmn.weight_eu}*\n`;
+		text += `🔆 *Height: ${pkmn.height_eu}*\n`;
+		text += `🌟 *Base Experience: ${data.base_experience}*\n`;
+		text += `📛 *Abilities: ${pkmn.abilities[0].name}, ${pkmn.abilities[1].name}*\n`;
+		text += `🎀 *Type:  ${pkmn.types}*\n`;
+		text += `📈 *Leveling Rate: ${pkmn.leveling_rate}*\n`;
+		text += `💮 *Colour: ${pkmn.color}*\n`;
+		if (pkmn.evolution_from !== null) text += `🌸 *Evolved from: ${pkmn.evolution_from}*\n`;
 		text += `✳ *HP: ${data.stats[0].base_stat}*\n`;
 		text += `⚔ *Attack: ${data.stats[1].base_stat}*\n`;
 		text += `🔰 *Defense: ${data.stats[2].base_stat}*\n`;
@@ -62,7 +54,7 @@ export default class Command extends BaseCommand {
 		while (true) {
 			try {
 				M.reply(
-					buffer || "✖️ Something went wrong, please try again later ✖️",
+					buffer || '✖️ Something went wrong, please try again later ✖️',
 					MessageType.image,
 					undefined,
 					undefined,

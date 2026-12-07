@@ -1,61 +1,45 @@
-import { MessageType } from '@adiwajshing/baileys'
-import request from '../../lib/request'
-import MessageHandler from '../../Handlers/MessageHandler'
-import BaseCommand from '../../lib/BaseCommand'
-import WAClient from '../../lib/WAClient'
-import { IParsedArgs, ISimplifiedMessage } from '../../typings'
-import axios from 'axios'
+﻿import MessageHandler from '../../Handlers/MessageHandler';
+import { MessageType } from '../../lib/BaileysCompat';
+import BaseCommand from '../../lib/BaseCommand';
+import { fetchInstagramMedia } from '../../lib/ExternalFeeds';
+import WAClient from '../../lib/WAClient';
+import request from '../../lib/request';
+import { IParsedArgs, ISimplifiedMessage } from '../../typings';
 
 export default class Command extends BaseCommand {
-    constructor(client: WAClient, handler: MessageHandler) {
-        super(client, handler, {
-            command: 'igpr',
-            aliases: ['prdl', 'igpr'],
-            description: 'Download the post from ig ',
-            category: 'media',
-            dm: true,
-            usage: `${client.config.prefix}igpr [link]`
-        })
-    }
-    // static count = 0
-    run = async (M: ISimplifiedMessage, { joined }: IParsedArgs): Promise<void> => {
-        
-        if (!joined) return void M.reply('Provide the keywords you wanna search, Baka!')
-        const tengen = joined.trim()
-        console.log(tengen)
-        const { data } = await axios.get(`https://api-xcoders.xyz/api/download/ig?url=${tengen}&apikey=Zl0clXuAbx`)
-        if (data.result) return void M.reply( await request.buffer(`https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTEIJBLGeoanLhbUyzTNXLXXRPUDjUuDKIS8g&usqp=CAU`),
-        MessageType.image,
-                    undefined,
-                    undefined,
-                    `*Sorry, couldn\'t find or got some errors*`,
-                    undefined
-                )
-//(await M.reply('Sorry, couldn\'t find or got some errors'))
-        const buffer = await request.buffer(data.result.link[0].url).catch((e) => {
-            return void M.reply(e.message)
-        })
-        while (true) {
-            try {
-                M.reply(
-                    buffer || '✖️ Something went wrong, please try again later ✖️',
-                    MessageType.image,
-                    undefined,
-                    undefined,
-                    `_*Here you go 🐱🌸*_\n`,
-                    undefined
-                ).catch((e) => {
-                    console.log(`This error occurs when an image is sent via M.reply()\n Child Catch Block : \n${e}`)
-                    // console.log('Failed')
-                    M.reply(`✖️ Something went wrong, please try again later ✖️`)
-                })
-                break
-            } catch (e) {
-                // console.log('Failed2')
-                M.reply(`✖️ Something went wrong, please try again later ✖️`)
-                console.log(`This error occurs when an image is sent via M.reply()\n Parent Catch Block : \n${e}`)
-            }
-        }
-        return void null
-    }
+	constructor(client: WAClient, handler: MessageHandler) {
+		super(client, handler, {
+			command: 'igpr',
+			aliases: ['prdl'],
+			description: 'Download post/carousel images or videos from Instagram.',
+			category: 'media',
+			dm: true,
+			usage: `${client.config.prefix}igpr [Instagram URL]`,
+		});
+	}
+
+	run = async (M: ISimplifiedMessage, { joined }: IParsedArgs): Promise<void> => {
+		const url = M.urls[0] || joined.trim();
+		if (!url) return void M.reply('Provide the Instagram post URL, Baka!');
+
+		const res = await fetchInstagramMedia(url);
+		if (res.error || !res.urls.length) {
+			return void M.reply(res.error || "Sorry, couldn't find media for that Instagram post.");
+		}
+
+		let sent = 0;
+		for (const item of res.urls.slice(0, 10)) {
+			const buffer = await request.buffer(item.url).catch(() => null);
+			if (!buffer) continue;
+			await M.reply(
+				buffer,
+				item.type === 'video' ? MessageType.video : MessageType.image,
+				undefined,
+				undefined,
+				`_*Here you go 🐱🌸*_`
+			);
+			sent++;
+		}
+		if (!sent) return void M.reply('✖️ Something went wrong downloading the Instagram media.');
+	};
 }

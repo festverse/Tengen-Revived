@@ -1,0 +1,19 @@
+{
+  "useTabs": true,
+  "tabWidth": 4,
+  "printWidth": 100,
+  "singleQuote": true,
+  "semi": true,
+  "trailingComma": "es5",
+  "endOfLine": "lf",
+  "ignorePatterns": ["dist/**", "node_modules/**", "sessions/**", "package-lock.json", "assets/**"],
+  "overrides": [
+    {
+      "files": ["*.json", "*.jsonc"],
+      "options": {
+        "useTabs": false,
+        "tabWidth": 2
+      }
+    }
+  ]
+}

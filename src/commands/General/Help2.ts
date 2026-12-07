@@ -1,58 +1,50 @@
-/** @format */
+﻿/** @format */
 
-import { MessageType, Mimetype } from "@adiwajshing/baileys";
-import MessageHandler from "../../Handlers/MessageHandler";
-import BaseCommand from "../../lib/BaseCommand";
-import WAClient from "../../lib/WAClient";
-import { ISimplifiedMessage } from "../../typings";
+import { MessageType, Mimetype } from '../../lib/BaileysCompat';
+import MessageHandler from '../../Handlers/MessageHandler';
+import BaseCommand from '../../lib/BaseCommand';
+import WAClient from '../../lib/WAClient';
+import { ISimplifiedMessage } from '../../typings';
 
 export default class Command extends BaseCommand {
 	constructor(client: WAClient, handler: MessageHandler) {
 		super(client, handler, {
-			command: "help2",
-			description: "Displays the info",
-			category: "general",
+			command: 'help2',
+			description: 'Displays the info',
+			category: 'general',
 			usage: `${client.config.prefix}tengen`,
-		        dm: true,
-                        aliases: ['h2','?2','menu2']
+			dm: true,
+			aliases: ['h2', '?2', 'menu2'],
 		});
 	}
 
 	run = async (M: ISimplifiedMessage): Promise<void> => {
-		const tengen = 
-			"https://c.tenor.com/MKNi6ZOGkCkAAAPo/tengen-uzui-tengen.mp4";
-		return void this.client.sendMessage(
-			M.from,
-			{ url: tengen },
-			MessageType.video,
-			{
-				quoted: M.WAMessage,
-				mimetype: Mimetype.gif,
-				caption: ` ⊱•─ {⋅✯ 𝙁𝙐𝙉 ✯⋅} ─•⊰
-				
-🍭 ${this.client.config.prefix}ᴀᴅᴠɪᴄᴇ 
-🍭 ${this.client.config.prefix}ꜰᴀᴄᴛ 
-🍭 ${this.client.config.prefix}ᴊᴀɪʟ 
-🍭 ${this.client.config.prefix}ᴊᴏᴋᴇ 
-🍭 ${this.client.config.prefix}Qᴜᴏᴛᴇ 
-🍭 ${this.client.config.prefix}ʀᴇᴀᴄᴛ 
-🍭 ${this.client.config.prefix}ʀɪᴘ 
-🍭 ${this.client.config.prefix}ꜱʜɪᴘ
-🍭 ${this.client.config.prefix}ᴍᴇᴍᴇ 
-🍭 ${this.client.config.prefix}ᴛʀɪɢɢᴇʀ 
-🍭 ${this.client.config.prefix}ᴡᴀɴᴛᴇᴅ
-🍭 ${this.client.config.prefix}ᴛʀᴀsʜ 
-🍭 ${this.client.config.prefix}ǫᴜᴇsᴛɪᴏɴ 
-🍭 ${this.client.config.prefix}ᴅᴀʀᴇ 
-🍭 ${this.client.config.prefix}ᴛʀᴜᴛʜ 
-🍭 ${this.client.config.prefix}ᴄʜᴀᴛ
-🍭 ${this.client.config.prefix}ᴄʜᴇꜱꜱ
-
- ❅────────✧ ✦ ✧────────❅
-📬 ɴᴏᴛᴇ: ᴜꜱᴇ ${this.client.config.prefix}ʜᴇʟᴘ <ᴄᴏᴍᴍᴀɴᴅ_ɴᴀᴍᴇ> ᴛᴏ ᴠɪᴇᴡ ᴛʜᴇ ᴄᴏᴍᴍᴀɴᴅ ɪɴꜰᴏ.
- ❅────────✧ ✦ ✧────────❅
- `,
-			}
-		);
+		const tengen = 'https://c.tenor.com/MKNi6ZOGkCkAAAPo/tengen-uzui-tengen.mp4';
+		const p = this.client.config.prefix;
+		const commands = [
+			'advice',
+			'fact',
+			'jail',
+			'joke',
+			'quote',
+			'react',
+			'rip',
+			'ship',
+			'meme',
+			'trigger',
+			'wanted',
+			'trash',
+			'question',
+			'dare',
+			'truth',
+			'chat',
+			'chess',
+		];
+		const list = commands.map((cmd) => `• \`${p}${cmd}\``).join('\n');
+		return void this.client.sendMessage(M.from, { url: tengen }, MessageType.video, {
+			quoted: M.WAMessage,
+			mimetype: Mimetype.gif,
+			caption: `> 🎉 *FUN SECTION*\n\n${list}\n\n> *Note:* Use \`${p}help <command_name>\` to view the command info.`,
+		});
 	};
 }

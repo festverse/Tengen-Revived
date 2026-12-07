@@ -1,29 +1,22 @@
-import MessageHandler from "../../Handlers/MessageHandler";
-import BaseCommand from "../../lib/BaseCommand";
-import WAClient from "../../lib/WAClient";
-import { ISimplifiedMessage } from "../../typings";
+import MessageHandler from '../../Handlers/MessageHandler';
+import BaseCommand from '../../lib/BaseCommand';
+import WAClient from '../../lib/WAClient';
+import { ISimplifiedMessage } from '../../typings';
 
 export default class Command extends BaseCommand {
 	constructor(client: WAClient, handler: MessageHandler) {
 		super(client, handler, {
-			command: "info",
-			description: "Will display the info the bot",
-			category: "general",
+			command: 'info',
+			description: 'Will display the info the bot',
+			category: 'general',
 			usage: `${client.config.prefix}info`,
 			baseXp: 0,
 		});
 	}
 
 	run = async (M: ISimplifiedMessage): Promise<void> => {
-		/*eslint-disable @typescript-eslint/no-explicit-any*/
-		const chats: any = this.client.chats
-			.all()
-			.filter((v) => !v.read_only && !v.archive)
-			.map((v) => v.jid)
-			.map((jids) => (jids.includes("g.us") ? jids : null))
-			.filter((v) => v);
-		const pad = (s: any) => (s < 10 ? "0" : "") + s;
-		const formatTime = (seconds: any) => {
+		const pad = (s: number) => (s < 10 ? '0' : '') + s;
+		const formatTime = (seconds: number) => {
 			const hours = Math.floor(seconds / (60 * 60));
 			const minutes = Math.floor((seconds % (60 * 60)) / 60);
 			const secs = Math.floor(seconds % 60);
@@ -31,9 +24,9 @@ export default class Command extends BaseCommand {
 		};
 		const uptime = () => formatTime(process.uptime());
 		await M.reply(
-			`*—(••÷[ 𝙏𝙀𝙉𝙂𝙀𝙉 𝙐𝙕𝙐𝙄 ]÷••)—*\n\n🔮 *Groups: ${
-		this.client.chats.all().filter(chat => chat.jid.endsWith('g.us')).length
-			}*\n\n🔰 *Uptime:${uptime()}*\n\n*🤖 Bots:* 1\n\n*📑 commands:* 111`
+			`*—+[ 𝙏𝙀𝙉𝙂𝙀𝙉 𝙐𝙕𝙐𝙄 ]+—*\n\n🔮 *Groups: ${
+				this.client.chats.all().filter((chat) => chat.jid.endsWith('g.us')).length
+			}*\n\n🔰 *Uptime:${uptime()}*\n\n*🤖 Bots:* 1\n\n*📑 commands:* ${this.handler.commands.size}`
 		);
 	};
 }

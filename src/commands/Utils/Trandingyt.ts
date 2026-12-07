@@ -1,53 +1,142 @@
-import { MessageType } from '@adiwajshing/baileys'
-import request from '../../lib/request'
-import MessageHandler from '../../Handlers/MessageHandler'
-import BaseCommand from '../../lib/BaseCommand'
-import WAClient from '../../lib/WAClient'
-import { IParsedArgs, ISimplifiedMessage } from '../../typings'
-import axios from 'axios'
+﻿import axios from 'axios';
+import MessageHandler from '../../Handlers/MessageHandler';
+import { MessageType } from '../../lib/BaileysCompat';
+import BaseCommand from '../../lib/BaseCommand';
+import { fetchGoogleTrendsRSS, normalizeCountryCode } from '../../lib/ExternalFeeds';
+import WAClient from '../../lib/WAClient';
+import YT from '../../lib/YT';
+import request from '../../lib/request';
+import { IParsedArgs, ISimplifiedMessage } from '../../typings';
 
 export default class Command extends BaseCommand {
-    constructor(client: WAClient, handler: MessageHandler) {
-        super(client, handler, {
-            command: 'trandingyt',
-            aliases: ['ty', 'tyt'],
-            description: 'Gives you the trending list of yt ',
-            category: 'utils',
-            
-            usage: `${client.config.prefix}trandingyt [title]`
-        })
-    }
-    // static count = 0
-    run = async (M: ISimplifiedMessage, { joined }: IParsedArgs): Promise<void> => {
-        
-        if (!joined) return void M.reply('✖ Provide an item name to search, Baka!')
-        const tengen = joined.trim()
-        console.log(tengen)
-        const { data } = await axios.get(`https://api-xcoders.xyz/api/info/trend/youtube?country=${tengen}&apikey=Zl0clXuAbx`)
-        const buffer = await request.buffer(data.result.data[0].thumbnail).catch((e) => {
-            return void M.reply(e.message)
-        })
-        while (true) {
-            try {
-                M.reply(
-                    buffer || '✖ An error occurred. Please try again later',
-                    MessageType.image,
-                    undefined,
-                    undefined,
-                    `${data.result.message}\n${data.result.updated_at}\n*(1)* ${data.result.data[0].title}\n ${data.result.data[0].url}\n ${data.result.data[0].channel}\n ${data.result.data[0].uploaded_at}\n ${data.result.data[0].viewers}\n ${data.result.data[0].likes}\n ${data.result.data[0].comments}\n${data.result.data[0].description}\n\n*(2)* ${data.result.data[1].title}\n ${data.result.data[1].url}\n ${data.result.data[1].channel}\n ${data.result.data[1].uploaded_at}\n ${data.result.data[1].viewers}\n ${data.result.data[1].likes}\n ${data.result.data[1].comments}\n${data.result.data[1].description}\n\n*(3)* ${data.result.data[2].title}\n ${data.result.data[2].url}\n ${data.result.data[2].channel}\n ${data.result.data[2].uploaded_at}\n ${data.result.data[2].viewers}\n ${data.result.data[2].likes}\n ${data.result.data[2].comments}\n${data.result.data[2].description} `,
-                    undefined
-                ).catch((e) => {
-                    console.log(`This error occurs when an image is sent via M.reply()\n Child Catch Block : \n${e}`)
-                    // console.log('Failed')
-                    M.reply(`✖ An error occurred. Please try again later.`)
-                })
-                break
-            } catch (e) {
-                // console.log('Failed2')
-                M.reply(`✖ An error occurred. Please try again later.`)
-                console.log(`This error occurs when an image is sent via M.reply()\n Parent Catch Block : \n${e}`)
-            }
-        }
-        return void null
-    }
+	constructor(client: WAClient, handler: MessageHandler) {
+		super(client, handler, {
+			command: 'trandingyt',
+			aliases: ['ty', 'tyt', 'trendingyt'],
+			description: 'Gives you popular/trending YouTube videos for a country.',
+			category: 'utils',
+			usage: `${client.config.prefix}trandingyt [country code e.g. US, IN, JP]`,
+		});
+	}
+
+	run = async (M: ISimplifiedMessage, { joined }: IParsedArgs): Promise<void> => {
+		const geo = normalizeCountryCode(joined.trim() || 'US', 'US');
+
+		// 1. Official YouTube Data API v3 mostPopular videos if GOOGLE_API_KEY is configured
+		if (this.client.config.gkey) {
+			try {
+				const { data } = await axios.get<{
+					items?: Array<{
+						id: string;
+						snippet?: {
+							title?: string;
+							channelTitle?: string;
+							publishedAt?: string;
+							thumbnails?: { high?: { url?: string }; default?: { url?: string } };
+						};
+						statistics?: {
+							viewCount?: string;
+							likeCount?: string;
+							commentCount?: string;
+						};
+					}>;
+				}>(
+					`https://www.googleapis.com/youtube/v3/videos?part=snippet,statistics&chart=mostPopular&regionCode=${encodeURIComponent(geo)}&maxResults=5&key=${encodeURIComponent(this.client.config.gkey)}`,
+					{ timeout: 10_000 }
+				);
+				const items = data.items || [];
+				if (items.length) {
+					const lines = items.map((v, idx) => {
+						const url = `https://youtu.be/${v.id}`;
+						return (
+							`*(${idx + 1})* ${v.snippet?.title || 'Untitled'}\n` +
+							`${url}\n` +
+							`📺 ${v.snippet?.channelTitle || 'Unknown'} | 👀 ${Number(
+								v.statistics?.viewCount || 0
+							).toLocaleString()} views | 👍 ${Number(
+								v.statistics?.likeCount || 0
+							).toLocaleString()}`
+						);
+					});
+					const thumb =
+						items[0].snippet?.thumbnails?.high?.url ||
+						items[0].snippet?.thumbnails?.default?.url;
+					const caption = `🔥 *Popular YouTube Videos (${geo})*\n\n${lines.join('\n\n')}`;
+					const buffer = thumb ? await request.buffer(thumb).catch(() => null) : null;
+					if (buffer) {
+						return void (await M.reply(
+							buffer,
+							MessageType.image,
+							undefined,
+							undefined,
+							caption
+						));
+					}
+					return void (await M.reply(caption));
+				}
+			} catch {
+				// Fall through to key-free Google Trends + yt-search fallback
+			}
+		}
+
+		// 2. Keyless fallback: fetch Google Trends for region + look up top YouTube videos via YT.search
+		try {
+			const trends = await fetchGoogleTrendsRSS(geo);
+			if (!trends.length) {
+				return void (await M.reply(`Could not fetch trending topics for *${geo}*.`));
+			}
+
+			const entries: Array<{
+				title: string;
+				url: string;
+				channel: string;
+				views: number;
+				meta: string;
+				thumbnail: string;
+			}> = [];
+			for (const trend of trends.slice(0, 4)) {
+				const videos = await YT.search(trend.title, 1);
+				const top = videos?.[0];
+				if (top) {
+					entries.push({
+						title: top.title,
+						url: top.url,
+						channel: top.author,
+						views: top.views,
+						meta: top.ago || top.timestamp,
+						thumbnail: top.thumbnail || '',
+					});
+				}
+				if (entries.length >= 3) break;
+			}
+
+			if (!entries.length) {
+				return void (await M.reply(`No trending YouTube videos found for *${geo}*.`));
+			}
+
+			const caption =
+				`🔥 *Trending on YouTube (${geo})*\n\n` +
+				entries
+					.map(
+						(v, i) =>
+							`*(${i + 1})* ${v.title}\n${v.url}\n📺 ${v.channel} | ⏱ ${v.meta} | 👀 ${v.views.toLocaleString()} views`
+					)
+					.join('\n\n');
+			const buffer = entries[0].thumbnail
+				? await request.buffer(entries[0].thumbnail).catch(() => null)
+				: null;
+			if (buffer) {
+				return void (await M.reply(
+					buffer,
+					MessageType.image,
+					undefined,
+					undefined,
+					caption
+				));
+			}
+			await M.reply(caption);
+		} catch (err) {
+			await M.reply(`✖ Error fetching YouTube trends: ${(err as Error).message}`);
+		}
+	};
 }

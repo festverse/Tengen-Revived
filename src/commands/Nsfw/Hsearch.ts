@@ -1,57 +1,65 @@
-import MessageHandler from '../../Handlers/MessageHandler'
-import BaseCommand from '../../lib/BaseCommand'
-import WAClient from '../../lib/WAClient'
-import { IParsedArgs, ISimplifiedMessage } from '../../typings'
-import axios from 'axios'
-import request from '../../lib/request'
-import { MessageType } from '@adiwajshing/baileys'
-// import { MessageType, Mimetype } from '@adiwajshing/baileys'
+﻿import MessageHandler from '../../Handlers/MessageHandler';
+import { MessageType } from '../../lib/BaileysCompat';
+import BaseCommand from '../../lib/BaseCommand';
+import { getEHentaiGalleryMeta, searchEHentaiGalleries } from '../../lib/ExternalFeeds';
+import WAClient from '../../lib/WAClient';
+import request from '../../lib/request';
+import { IParsedArgs, ISimplifiedMessage } from '../../typings';
 
 export default class Command extends BaseCommand {
-    constructor(client: WAClient, handler: MessageHandler) {
-        super(client, handler, {
-            command: 'hsearch',
-            description: `Gives you the data of the given Hentai.`,
-            aliases: ['hs'],
-            category: 'nsfw',
-            usage: `${client.config.prefix}hsearch [title]`,
-            baseXp: 50
-        })
-    }
+	constructor(client: WAClient, handler: MessageHandler) {
+		super(client, handler, {
+			command: 'hsearch',
+			description: 'Searches for doujin/hentai gallery details.',
+			aliases: ['hs'],
+			category: 'nsfw',
+			usage: `${client.config.prefix}hsearch [title or e-hentai URL]`,
+			baseXp: 50,
+		});
+	}
 
-    run = async (M: ISimplifiedMessage, { joined }: IParsedArgs): Promise<void> => {
-        if (!joined) return void (await M.reply(`Give me the hentai tittle 🐱`))
-        const tengen = joined.trim()
-        console.log(tengen)
-        const { data } = await axios.get(`https://velgrynd.herokuapp.com/api/nhentai?code=${tengen}`)
-        if ( !(await this.client.getGroupData(M.from)).nsfw)
-            return void M.reply(
-                `This is not a NSFW group, Type !act nsfw to enable it 🎈`
-            )
-        const buffer = await request.buffer(data.result.hasil.cover).catch((e) => {
-            return void M.reply(e.message)
-        })
-        while (true) {
-            try {
-                M.reply(
-                    buffer || '✖️ Something went wrong, please try again later ✖️',
-                    MessageType.image,
-                    undefined,
-                    undefined,
-                    `🉐 *Title:* ${data.result.hasil.title.default}\n💮 *ID:* ${data.result.hasil.id}\n🌸 *Language:* ${data.result.hasil.language}\n🀄 *parodies* :  ${data.result.hasil.details.parodies[0].name}\n${data.result.hasil.details.parodies[0].count}\n${data.result.hasil.details.parodies[0].link}\n 📃 *Artist* : ${data.result.hasil.details.artists[0].name}\n🗻 Favourites : ${data.result.hasil.favorites}\n 🎛*Uploaded* : ${data.result.hasil.uploadedAt}\n*${data.result.hasil.link}*   `,
-                    undefined
-                ).catch((e) => {
-                    console.log(`This error occurs when an image is sent via M.reply()\n Child Catch Block : \n${e}`)
-                    // console.log('Failed')
-                    M.reply(`✖️ Something went wrong, please try again later ✖️`)
-                })
-                break
-            } catch (e) {
-                // console.log('Failed2')
-                M.reply(`✖️ Something went wrong, please try again later ✖️`)
-                console.log(`This error occurs when an image is sent via M.reply()\n Parent Catch Block : \n${e}`)
-            }
-        }
-        return void null
-    }
+	run = async (M: ISimplifiedMessage, { joined }: IParsedArgs): Promise<void> => {
+		if (!(await this.client.getGroupData(M.from)).nsfw) {
+			return void M.reply(
+				`This is not a NSFW group, Type ${this.client.config.prefix}act nsfw to enable it 🎈`
+			);
+		}
+		if (!joined) return void (await M.reply(`Give me a title or gallery URL 🐱`));
+		const query = joined.trim();
+
+		try {
+			const matches = await searchEHentaiGalleries(query);
+			if (!matches.length) {
+				return void (await M.reply(`Couldn't find any matching gallery for *${query}*.`));
+			}
+			const meta = await getEHentaiGalleryMeta(matches[0].gid, matches[0].token);
+			if (!meta) {
+				return void (await M.reply(`Couldn't load gallery metadata for *${query}*.`));
+			}
+
+			const caption =
+				`🉐 *Title:* ${meta.title}\n` +
+				`💮 *ID:* ${meta.gid}/${meta.token}\n` +
+				`🏷 *Category:* ${meta.category}\n` +
+				`📄 *Pages:* ${meta.filecount}\n` +
+				`⭐ *Rating:* ${meta.rating}\n` +
+				`👤 *Uploader:* ${meta.uploader}\n` +
+				`🔖 *Tags:* ${meta.tags.slice(0, 8).join(', ') || 'None'}\n` +
+				`🌐 *URL:* ${meta.url}`;
+
+			const buffer = meta.thumb ? await request.buffer(meta.thumb).catch(() => null) : null;
+			if (buffer) {
+				return void (await M.reply(
+					buffer,
+					MessageType.image,
+					undefined,
+					undefined,
+					caption
+				));
+			}
+			await M.reply(caption);
+		} catch {
+			await M.reply('✖️ Something went wrong, please try again later ✖️');
+		}
+	};
 }
