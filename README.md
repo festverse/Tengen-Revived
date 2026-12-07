@@ -6,7 +6,7 @@
     <a href="https://github.com/festverse"><img title="Maintainer" src="https://img.shields.io/badge/Maintainer-Fest-orange?style=for-the-badge&logo=github" /></a>
   </p>
 
-  > Tengen-Uzui WhatsApp Bot powered by Baileys v7, TypeScript, and MongoDB.
+  > Tengen-Uzui WhatsApp Bot powered by Baileys v7, TypeScript and MongoDB.
 
   <p>
     <img src="https://img.shields.io/badge/node-%3E%3D20.19.0-green" alt="Node >= 20.19.0" />
@@ -162,10 +162,10 @@ and more...
 ## Socials
 
 <p align="center">
-  <a href="https://instagram.com/festverse_"><img src="https://img.shields.io/badge/Instagram-E4405F?style=for-the-badge&logo=instagram&logoColor=white"/> 
-  <a href="https://wa.me/916353179092"><img src="https://img.shields.io/badge/WhatsApp-25D366?style=for-the-badge&logo=whatsapp&logoColor=white" />
+  <a href="https://instagram.com/festverse_"><img src="https://img.shields.io/badge/Instagram-E4405F?style=for-the-badge&logo=instagram&logoColor=white"/></a> 
+  <a href="https://wa.me/916353179092"><img src="https://img.shields.io/badge/WhatsApp-25D366?style=for-the-badge&logo=whatsapp&logoColor=white" /></a>
 </p>
 
 ## License
 
-Licensed under the **GNU Affero General Public License v3.0 (AGPL-3.0)** — see [`LICENSE`](LICENSE) for details.
+Licensed under the **GNU Affero General Public License v3.0 (AGPL-3.0)** - see [`LICENSE`](LICENSE) for details.
