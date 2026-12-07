@@ -1,24 +1,19 @@
 <div align="center">
-<a href="https://ibb.co/wQ4GK21"><img src="https://c.tenor.com/j8oJvmZ68AEAAAAC/kimetsu-no-yaiba-tengen-uzui.gif" alt="whatsapp-botto-void-init" border="0"></a>
-<p align="center">
-  <a href="/">
-    <img title="TENGENUZUI" src="https://img.shields.io/badge/-TENGEN UZUI-green?colorA=%23ff0000&colorB=%23017e40&style=for-the-badge">
-  </a>
-</p>
-<p align="center">
-  <a href="https://github.com/Pain77">
-    <img title="author" src="https://img.shields.io/badge/Author-P--A--I--N-orange?style=for-the-badge&logo=github">
-  </a>
-</p>
-  
-> Tengen Uzui made using adiwajshing/Baileys library  
- <p>
-  <img src ="https://img.shields.io/badge/npm-v8.1.3-green" />
-  <img src="https://img.shields.io/badge/node-v3.0.0-green" />
-   <a href="https://github.com/justpiple/whatsapp-bot/commit-activity" target="_blank">
-    <img alt="Maintenance" src="https://img.shields.io/badge/Maintained%3F-Yes-green" />
-  </a>
-</p>
+  <a href="https://ibb.co/wQ4GK21"><img src="https://c.tenor.com/j8oJvmZ68AEAAAAC/kimetsu-no-yaiba-tengen-uzui.gif" alt="Tengen Uzui" border="0" /></a>
+
+  <p align="center">
+    <a href="https://github.com/festverse/Tengen-Revived"><img title="Tengen-Revived" src="https://img.shields.io/badge/-TENGEN%20UZUI-green?colorA=%23ff0000&colorB=%23017e40&style=for-the-badge" /></a>
+    <a href="https://github.com/festverse"><img title="Maintainer" src="https://img.shields.io/badge/Maintainer-Fest-orange?style=for-the-badge&logo=github" /></a>
+  </p>
+
+  > Tengen-Uzui WhatsApp Bot powered by Baileys v7, TypeScript, and MongoDB.
+
+  <p>
+    <img src="https://img.shields.io/badge/node-%3E%3D20.19.0-green" alt="Node >= 20.19.0" />
+    <img src="https://img.shields.io/badge/version-v4.0.0-blue" alt="Version 4.0.0" />
+    <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0-orange" alt="License AGPL-3.0" /></a>
+    <a href="https://github.com/festverse/Tengen-Revived/commits/main" target="_blank"><img alt="Maintenance" src="https://img.shields.io/badge/Maintained%3F-Yes-green" /></a>
+  </p>
 </div>
 
 ## Deploy the bot
