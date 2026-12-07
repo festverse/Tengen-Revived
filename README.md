@@ -1,175 +1,192 @@
 <div align="center">
-<a href="https://ibb.co/wQ4GK21"><img src="https://c.tenor.com/j8oJvmZ68AEAAAAC/kimetsu-no-yaiba-tengen-uzui.gif" alt="whatsapp-botto-void-init" border="0"></a>
-<p align="center">
-  <a href="/">
-    <img title="TENGENUZUI" src="https://img.shields.io/badge/-TENGEN UZUI-green?colorA=%23ff0000&colorB=%23017e40&style=for-the-badge">
+  <a href="https://ibb.co/wQ4GK21">
+    <img src="https://c.tenor.com/j8oJvmZ68AEAAAAC/kimetsu-no-yaiba-tengen-uzui.gif" alt="Tengen Uzui" border="0" />
   </a>
-</p>
-<p align="center">
-  <a href="https://github.com/Pain77">
-    <img title="author" src="https://img.shields.io/badge/Author-P--A--I--N-orange?style=for-the-badge&logo=github">
-  </a>
-</p>
-  
-> Tengen Uzui made using adiwajshing/Baileys library  
- <p>
-  <img src ="https://img.shields.io/badge/npm-v8.1.3-green" />
-  <img src="https://img.shields.io/badge/node-v3.0.0-green" />
-   <a href="https://github.com/justpiple/whatsapp-bot/commit-activity" target="_blank">
-    <img alt="Maintenance" src="https://img.shields.io/badge/Maintained%3F-Yes-green" />
-  </a>
-</p>
+
+  <p align="center">
+    <a href="https://github.com/festverse/Tengen-Revived">
+      <img title="Tengen-Revived" src="https://img.shields.io/badge/-TENGEN%20UZUI-green?colorA=%23ff0000&colorB=%23017e40&style=for-the-badge" />
+    </a>
+    <a href="https://github.com/festverse">
+      <img title="Maintainer" src="https://img.shields.io/badge/Maintainer-Fest-orange?style=for-the-badge&logo=github" />
+    </a>
+  </p>
+
+  > Tengen-Uzui WhatsApp Bot powered by [Baileys](https://github.com/WhiskeySockets/Baileys) v7, TypeScript, and MongoDB.
+
+  <p>
+    <img src="https://img.shields.io/badge/node-%3E%3D20.19.0-green" alt="Node >= 20.19.0" />
+    <img src="https://img.shields.io/badge/version-v4.0.0-blue" alt="Version 4.0.0" />
+    <a href="LICENSE">
+      <img src="https://img.shields.io/badge/license-AGPL--3.0-orange" alt="License AGPL-3.0" />
+    </a>
+    <a href="https://github.com/festverse/Tengen-Revived/commits/main" target="_blank">
+      <img alt="Maintenance" src="https://img.shields.io/badge/Maintained%3F-Yes-green" />
+    </a>
+  </p>
 </div>
 
-## Deploy the bot
+---
 
-<div align="center">
-  
-A Fully Modular and Efficient Bot <br>
-  
-[![Deploy](https://www.herokucdn.com/deploy/button.png)](https://heroku.com/deploy?template=https://github.com/Pain77/Tengen-Uzui)
+## Requirements
 
+- **Node.js** `>= 20.19.0` and `npm`
+- **MongoDB** (local MongoDB or MongoDB Atlas connection string)
 
+## Deploy & Local Setup
 
-<div align="left">
-<br/>
+### Heroku
 
-## Clone this project
+[![Deploy](https://www.herokucdn.com/deploy/button.png)](https://heroku.com/deploy?template=https://github.com/festverse/Tengen-Revived)
 
-```cmd
-> git clone https://github.com/Pain77/Tengen-Uzui
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/festverse/Tengen-Revived
+cd Tengen-Revived
 ```
 
-## Install the dependencies
+### 2. Install dependencies
 
-```cmd
-> npm install gify-cli -g
-> npm i
+```bash
+npm install
 ```
 
-or:
+### 3. Configure environment variables
 
-```cmd
-> yarn global add gify-cli --prefix ~/.config/yarn/global
-> yarn
+Copy `.env.example` to `.env` and fill in your settings:
+
+```bash
+cp .env.example .env
 ```
 
-## Usage
+- **Required:** `MONGO_URI`
+- **Core bot config:** `NAME`, `SESSION`, `PREFIX` (default `:`), `PORT`, `MODS`
+- **Optional integrations:** `GEMINI_API_KEY`, `CHAT_BOT_URL`, `KLIPY_API_KEY` / `GIPHY_API_KEY`, `GOOGLE_API_KEY` & `GOOGLE_CX`, `OPENWEATHER_API_KEY`, `GENIUS_KEY`, `SPOTIFY_CLIENT_ID` & `SPOTIFY_CLIENT_SECRET`, `COBALT_API_URL`, `IG_COOKIE`, `CRON`
 
-```cmd
-> npm start
+### 4. Build and start
+
+```bash
+npm run build
+npm start
 ```
 
-Or :
+Scan the QR code in WhatsApp (`Linked Devices`) when prompted.
 
-```cmd
-> yarn start
+### Developer checks
+
+```bash
+npm run typecheck
+npm run lint
+npm run format:check
 ```
 
-## Features
+---
 
-|Media| usage | 
-|----|--------| 
-|Lyrics| Gives you the lyrics of the given song|
-|Play| Plays the given title|
-|Spotify|  Downloads songs from Spotify| 
-|YouTube video |Downloads video from YouTube| 
-|YouTube audio| Downloads audio from YouTube|
-|YouTube search| Searches the given title from YouTube| 
+## Features & Commands
 
-|General| usage |
-|----|--------|
-|Admins| Tags all the admins in a given group|
-|Help| Displays all the available commands of bot in the group|
-|Mods| Displays the moderator's contact info|
-|Profile| Displays a generated profile of the tagged/mentioned user|
-|Xp| Views the tagged user's xp|
+The bot includes **154 named commands** across **12 categories** (type `<prefix>help`, `<prefix>help1`–`<prefix>help9`, or `<prefix>2help` in WhatsApp).
 
-|Fun| usage|
-|----|--------|
-|Triggered| Tag a photo while commanding, given image would be triggered XD|
-|Chess| Launches a game of chess straight in the group chat, YES THIS IS THE FUTURE! EMBRACE IT!|
-| Reaction  | React using Pat,Hug, ... |
-| Ship      | Ship People              |
-| Triggered | Triggered Sticker        |
-| Why       | Asks you a why question  |
-| Chat      | Chats with user in group |
+### General
+| Command | Description |
+| --- | --- |
+| `help` | Displays the main category directory (`help1`–`help9` shortcuts) |
+| `2help` | Lists all active commands dynamically or shows info for a specific command |
+| `admins` | Silently tags all admins in the group |
+| `exp` | Shows user XP |
+| `grouplink` | Sends the group invite link to DM (when enabled) |
+| `hi` | Quick bot status check |
+| `info` | Displays group count, uptime, and loaded command count |
+| `mods` | Displays maintainer contact and support details |
+| `profile` | Displays user profile card, level, XP, and role |
+| `rule` | Shows bot usage rules |
+| `support` | DMs the support group invite link |
 
-|Misc| usage|
-|----|--------|
-|Hi| Oi Oi Oi!|
-|Retrieve| Retrieve viewOnceMessage WhatsApp Message|
+### Media
+| Command | Description |
+| --- | --- |
+| `play` | Searches YouTube and sends audio |
+| `ytmp3` | Downloads YouTube URL or query as MP3 |
+| `ytaudio` / `ytvideo` | Downloads YouTube audio or video (under 30 minutes) |
+| `ytsearch` / `karaoke` | Searches YouTube videos or karaoke tracks |
+| `lyrics` | Fetches song metadata, cover art, and lyrics |
+| `spotify` | Downloads a Spotify track with cover art and metadata |
+| `ig` / `igpr` / `iguser` | Downloads Instagram reels/posts/carousels and looks up profiles |
+| `pinterest` | Searches and sends Pinterest images |
 
-|Moderation| usage|
-|----|--------|
-|Activate| Activates certain bot features in a group chat|
-|Deactivate| Deactivates certain bot features in a group chat|
-|Delete| Deletes the quoted message, admin only feature|
-|Everyone| Tags all participants of the given group|
-|Promote| Promotes the tagged user as a admin on group chat, can be executed only if the one commanding is group admin|
-|Demote| Demotes the tagged user as a standard participant from an admin if he's one. Can work only when commanding user is himself a group admin|
-|Remove| Removes the tagged user from the group, can only work if the bot is an admin and the one commanding this tool|
+### Weeb
+| Command | Description |
+| --- | --- |
+| `anime` / `manga` | Fetches detailed anime/manga info from AniList / MAL |
+| `character` / `haigusha` / `infowaifu` | Looks up anime characters or fetches random character cards |
+| `genshincharacter` | Fetches Genshin Impact character details |
+| `pokemon` | Shows Pokedex stats and artwork |
+| `recommend` / `animequote` | Recommends airing anime or fetches anime quotes |
+| `animepaper` / `wallpaper` / `rpaper` | Anime wallpapers and category artworks |
+| `ameme` / `crossplay` / `kitsune` / `neko` / `waifu` | Anime memes and random character art |
 
-|Nsfw| usage|
-|----|--------|
-|Nsfw-neko| Sends you random nsfw neko image|
-|Nsfw-waifu| Sends you random nsfw waifu image|
-|Trapped-waifu| Sends you random nsfw trapped waifu image|
+### Fun & Games
+| Command | Description |
+| --- | --- |
+| `chess` | Full interactive WhatsApp Chess match with board rendering (`Games`) |
+| `react` | 26 anime reaction GIFs (`pat`, `hug`, `kiss`, `slap`, `cry`, `wink`, etc.) |
+| `tengen` / `chat` | Chat with Tengen Uzui persona or AI chatbot |
+| `ship` / `marry` | Compatibility meter & anime GIF matchmaking |
+| `akatsuki` / `gay` / `trigger` | Creates custom overlay WhatsApp stickers |
+| `circle` / `jail` / `rip` / `trash` / `wanted` | Creates avatar meme image overlays |
+| `advice` / `fact` / `joke` / `quote` / `meme` / `dare` / `truth` / `question` / `gamble` | Random text/image entertainment and coin gambling |
 
-|Utils| usage|
-|----|--------|
-|Blur| Blurs the tagged image or the pfp of the user's commanding it|
-|Sticker| Converts the given gif/image into a webp sticker|
-|Subred| A random subreddit post based on the specified search would be fetched. (Sometimes nsfw posts can too be fetched so be careful)|
-|Steal| Steals the given sticker (This command is under development)|
+### Utils & Coding
+| Command | Description |
+| --- | --- |
+| `sticker` / `steal` / `attp` / `stickerserach` | Convert media to stickers, edit pack/author metadata, rainbow text stickers, GIF-to-sticker search |
+| `rank` | Generates a rank card with XP progress and role |
+| `retrieve` | Extracts quoted view-once images or videos |
+| `blur` / `screenshot` / `getgif` | Image blur, safe website screenshot, GIF search |
+| `google` / `wikipedia` / `translate` | Web summary search, Wikipedia lookup, Google Translate |
+| `subred` / `trandinggoogle` / `trandingyt` | Reddit posts and country-based Google / YouTube trends |
+| `doggo` / `kitten` / `ppcouple` / `space` | Random pet photos, matching anime PFPs, ISS/crew list |
+| `github` | Looks up GitHub user profiles and repositories (`Coding`) |
 
-|Weeb| usage|
-|----|--------|
-|Kitsune| Sends you random kitsune image|
-|Loli| Sends you random anime loli image|
-|Megumin-paper| Sends you random Megumin (From Konosuba) image|
-|Neko| Sends you random anime neko image|
-|Rpaper| Sends you random anime wallpaper|
-|Shinobu-paper| Sends you random Shinobu Oshino (From Bakemonogatari) image|
-|Waifu| Sends you random anime waifu image|
+### Educative
+| Command | Description |
+| --- | --- |
+| `brainly` | Educational topic answers and summaries |
+| `calculator` | Evaluates math expressions |
+| `crypto` | Live cryptocurrency prices and conversions |
+| `element` | Periodic table element lookup |
+| `ip` | IP geolocation info |
+| `trivia` | Trivia questions by difficulty (`easy`, `medium`, `hard`) |
+| `urbandictionary` | Word definitions and examples |
+| `weather` / `weather2` | Weather reports by location |
 
-|Dev| usage|
-|----|--------|
-|Disable| Disables the specified bot command from being used in a group chat|
-|Enable| Enables the specified bot command so that it can be used again in a group chat|
-|Eval| Evaluates JavaScript|
-|Google| Searches the given title in google (GOOGLE_API_KEY required to perform this activity)| 
-|Ban| Bans the given user from using the bot|
-|Unban| Unbans the given user, after this he/she can use the bot again|
-|Status| Updates status u like|
+### Logo (16 Canvas Styles)
+Local Canvas text-logo generators requiring no external textmaker APIs:
+`blackpink`, `box`, `candy`, `christmas`, `crack`, `deepsea`, `devil`, `fiction`, `foggywindow`, `glitch`, `graffitiart`, `harrypotter`, `horror`, `metaldark`, `thunder`, `transformer`
 
-| Bot      | usage                                 |
-| -------- | ------------------------------------- |
-| Entropy  | Gives you info about the Entropy Bot  |
-| Guide    | List of Guides to Use and Deploy Kaoi |
-| Infinity | Gives you info about the Infinity Bot |
-| Kaoi     | Gives you info about the Kaoi Bot     |
-| Void     | Gives you info about the Void Bot     |
+### Moderation (Group Admins)
+| Command | Description |
+| --- | --- |
+| `activate` / `deactivate` | Toggle `events`, `mod`, `safe`, `nsfw`, `cmd`, or `invitelink` per group |
+| `add` / `remove` / `promote` / `demote` | Manage group members and admin roles |
+| `open` / `close` / `groupchange` / `revoke` | Lock/unlock chat, update subject/description, reset invite link |
+| `delete` / `everyone` / `purge` / `antivirtex` | Delete quoted messages, silent tag-all sticker, purge members, clear chat |
 
-| Config  | usage                       |
-| ------- | --------------------------- |
-| Enable  | Enables a command globally  |
-| Disable | Disables a command globally |
+### NSFW *(Requires `activate nsfw` in group)*
+`anal`, `blowjob`, `maid`, `masturbation`, `nsfwkitsune`, `nsfwneko`, `nsfwpaper`, `nsfwwaifu`, `pussy`, `thighs`, `hsearch`, `nhentai`, `rhentai`
 
-| Educative | usage                   |
-| --------- | ----------------------- |
-| Crypto    | Sends you crypto values |
-| github | sends github account and repo link |
-| weather | sends you weather report of a place|
-| calculator | calculates equations |
-  
-and more...
+### Dev *(Bot Owner / Moderators)*
+`ban`, `unban`, `broadcast`, `disable`, `enable`, `eval`, `join`, `leave`, `setprefix`, `status`
 
 ---
 
 ## Social Media
 
 <p align="center">
-  <a href="https://instagram.com/_pain._.sama_"><img src="https://img.shields.io/badge/Instagram-E4405F?style=for-the-badge&logo=instagram&logoColor=white"/> 
-  <a href="https://wa.me/919662713165"><img src="https://img.shields.io/badge/WhatsApp-25D366?style=for-the-badge&logo=whatsapp&logoColor=white" />
+  <a href="https://instagram.com/festverse_"><img src="https://img.shields.io/badge/Instagram-E4405F?style=for-the-badge&logo=instagram&logoColor=white" alt="Instagram" /></a>
+  <a href="https://wa.me/916353179092"><img src="https://img.shields.io/badge/WhatsApp-25D366?style=for-the-badge&logo=whatsapp&logoColor=white" alt="WhatsApp" /></a>
 </p>
+
+## License
+
+Licensed under the **GNU Affero General Public License v3.0 (AGPL-3.0)** — see [`LICENSE`](LICENSE) for details.
