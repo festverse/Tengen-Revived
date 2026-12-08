@@ -38,7 +38,7 @@ My Prefix Is: \`${p}\`
 > 1. Don't call me to avoid blocking.
 > 2. Don't spam in DM to avoid blocking.
 
-━━━━━━ *MY HELP LIST* ━━━━━━
+━━━━ *MY HELP LIST* ━━━━
 
 ⛩️ *WEEB*
 • *Description:* By using this you'll be redirected to anime, manga section.
@@ -76,7 +76,7 @@ My Prefix Is: \`${p}\`
 • *Description:* By using this you'll be redirected to logo section.
 • *Usage:* \`${p}help9\` [\`${p}h9\`]
 
-- ｢ ᴛᴇɴɢᴇɴ-ᴜᴢᴜɪ ｣`,
+｢ ᴛᴇɴɢᴇɴ-ᴜᴢᴜɪ ｣`,
 		});
 	};
 }
