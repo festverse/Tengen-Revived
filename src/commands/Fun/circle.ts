@@ -1,5 +1,3 @@
-﻿/** @format */
-
 import Canvacord from 'canvacord';
 import MessageHandler from '../../Handlers/MessageHandler';
 import { MessageType } from '../../lib/BaileysCompat';

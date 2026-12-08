@@ -858,14 +858,6 @@ export default class WAClient extends EventEmitter {
 		await this.sock.updateBlockStatus(jid, 'block');
 	};
 
-	public isOnWhatsApp = async (
-		jid: string
-	): Promise<{ jid: string; exists: boolean } | undefined> => {
-		if (!this.sock) throw new Error('WhatsApp socket is not connected');
-		const res = await this.sock.onWhatsApp(jid);
-		return res?.[0];
-	};
-
 	public rejectCall = async (callId: string, callFrom: string): Promise<void> => {
 		if (!this.sock) throw new Error('WhatsApp socket is not connected');
 		await this.sock.rejectCall(callId, callFrom);

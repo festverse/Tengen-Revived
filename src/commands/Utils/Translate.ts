@@ -1,5 +1,3 @@
-/** @format */
-
 import translate from 'translate-google';
 import MessageHandler from '../../Handlers/MessageHandler';
 import BaseCommand from '../../lib/BaseCommand';

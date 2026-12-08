@@ -20,7 +20,6 @@ const GroupSchema = new Schema({
 		required: false,
 		default: false,
 	},
-	// TODO: NSFW checker.
 	safe: {
 		type: Boolean,
 		required: false,

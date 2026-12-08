@@ -1,5 +1,3 @@
-/** @format */
-
 declare module 'mathjs';
 declare module 'genshin-db';
 declare module 'mal-scraper';

@@ -1,7 +1,6 @@
 import yts from 'yt-search';
 import type * as YtdlModule from '@distube/ytdl-core';
 import type { VideoInfo } from '@distube/ytdl-core';
-import request from './request';
 
 export interface IYTSearchItem {
 	id: string;
@@ -125,9 +124,6 @@ export default class YT {
 			stream.on('error', (err) => reject(err));
 		});
 	};
-
-	getThumbnail = async (): Promise<Buffer> =>
-		await request.buffer(`https://i.ytimg.com/vi/${this.id}/hqdefault.jpg`);
 
 	parseId = (): string => {
 		try {

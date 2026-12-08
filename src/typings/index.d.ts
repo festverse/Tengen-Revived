@@ -60,12 +60,3 @@ export interface IFeature {
 	feature: string;
 	state: boolean;
 }
-
-export interface IPackage {
-	description: string;
-	dependencies: { [key: string]: string };
-	homepage: string;
-	repository: {
-		url: string;
-	};
-}

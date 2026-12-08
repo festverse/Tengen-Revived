@@ -1,5 +1,3 @@
-﻿/** @format */
-
 import { MessageType, Mimetype } from '../../lib/BaileysCompat';
 import MessageHandler from '../../Handlers/MessageHandler';
 import BaseCommand from '../../lib/BaseCommand';
