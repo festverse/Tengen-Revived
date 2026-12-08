@@ -10,10 +10,10 @@
     "whatsapp"
   ],
   "license": "AGPL-3.0",
-  "author": "Synthesized Infinity & PAIN",
+  "author": "Synthesized Infinity & FEST",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Pain77/Tengen-Uzui.git"
+    "url": "git+https://github.com/festverse/Tengen-Revived.git"
   },
   "main": "dist/Tengen-Uzui.js",
   "scripts": {

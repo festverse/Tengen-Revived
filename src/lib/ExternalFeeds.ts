@@ -7,7 +7,7 @@ import type { ISimplifiedMessage } from '../typings';
 
 const BROWSER_UA =
 	'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
-export const BOT_UA = 'TengenUzuiBot/4.0 (+https://github.com/Pain77/Tengen-Uzui)';
+export const BOT_UA = 'TengenUzuiBot/4.0 (+https://github.com/festverse/Tengen-Revived)';
 
 const COUNTRY_CODES: Record<string, string> = {
 	india: 'IN',

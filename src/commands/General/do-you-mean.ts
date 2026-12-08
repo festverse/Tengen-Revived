@@ -13,8 +13,8 @@ export default class Command extends BaseCommand {
 
 	run = async (M: ISimplifiedMessage): Promise<void> => {
 		const n = ['./assets/tengen-mean.mp4'];
-		let pain = n[Math.floor(Math.random() * n.length)];
-		return void this.client.sendMessage(M.from, { url: pain }, MessageType.video, {
+		let fest = n[Math.floor(Math.random() * n.length)];
+		return void this.client.sendMessage(M.from, { url: fest }, MessageType.video, {
 			quoted: M.WAMessage,
 			mimetype: Mimetype.gif,
 			caption: `ᴛʏᴘᴇ ${this.client.config.prefix}ʜᴇʟᴘ ᴛᴏ ɢᴏ ꜰʟᴀᴍʙᴏʏᴀɴᴛʟʏ ᴡɪᴛʜ ᴍᴇ 🔥\n`,

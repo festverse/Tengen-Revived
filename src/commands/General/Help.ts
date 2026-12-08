@@ -23,9 +23,9 @@ export default class Command extends BaseCommand {
 			'./assets/menu-uzui/tengen-help3.mp4',
 			'./assets/menu-uzui/tengen-help4.mp4',
 		];
-		const pain = n[Math.floor(Math.random() * n.length)];
+		const fest = n[Math.floor(Math.random() * n.length)];
 		const p = this.client.config.prefix;
-		return void this.client.sendMessage(M.from, { url: pain }, MessageType.video, {
+		return void this.client.sendMessage(M.from, { url: fest }, MessageType.video, {
 			quoted: M.WAMessage,
 			mimetype: Mimetype.gif,
 			caption: `👋🏻 *Konichiwa! @${M.sender.username}*
