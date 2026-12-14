@@ -1,12 +1,12 @@
 <div align="center">
-  <a href="https://ibb.co/wQ4GK21"><img src="https://c.tenor.com/j8oJvmZ68AEAAAAC/kimetsu-no-yaiba-tengen-uzui.gif" alt="Tengen Uzui" border="0" /></a>
+  <a href="https://ibb.co/wQ4GK21"><img src="https://media1.tenor.com/m/dF85cfjBAF4AAAAC/demon-slayer-demon-slayer-season-2.gif" alt="Tengen Uzui" border="0" /></a>
 
   <p align="center">
     <a href="https://github.com/festverse/Tengen-Revived"><img title="Tengen-Revived" src="https://img.shields.io/badge/-TENGEN%20UZUI-green?colorA=%23ff0000&colorB=%23017e40&style=for-the-badge" /></a>
     <a href="https://github.com/festverse"><img title="Maintainer" src="https://img.shields.io/badge/Maintainer-Fest-orange?style=for-the-badge&logo=github" /></a>
   </p>
 
-  > Tengen-Uzui WhatsApp Bot powered by Baileys v7, TypeScript and MongoDB.
+  > Tengen-Uzui WhatsApp Bot powered by Baileys, TypeScript and MongoDB.
 
   <p>
     <img src="https://img.shields.io/badge/node-%3E%3D20.19.0-green" alt="Node >= 20.19.0" />
@@ -60,102 +60,141 @@ Copy `.env.example` to `.env` and set `MONGO_URI` (plus any optional API keys), 
 
 ## Features
 
-|Media| usage | 
-|----|--------| 
-|Lyrics| Gives you the lyrics of the given song|
-|Play| Plays the given title|
-|Spotify|  Downloads songs from Spotify| 
-|YouTube video |Downloads video from YouTube| 
-|YouTube audio| Downloads audio from YouTube|
-|YouTube search| Searches the given title from YouTube| 
+| Media | Usage |
+| ----- | ----- |
+| `lyrics` (`ly`) | Gives you the lyrics of the given song |
+| `play` (`music`) | Plays a song from YouTube by search term |
+| `spotify` (`sp`) | Downloads a song from a Spotify track URL |
+| `ytvideo` (`ytv`) | Downloads video from a YouTube URL |
+| `ytaudio` (`yta`) | Downloads audio from a YouTube URL |
+| `ytmp3` (`mp3`) | Downloads audio from a YouTube URL or search query |
+| `ytsearch` (`yts`) | Searches the given title on YouTube |
+| `ig` (`igdl`) | Downloads video or media from an Instagram post or reel |
+| `igpr` (`prdl`) | Downloads post or carousel images/videos from Instagram |
+| `iguser` (`ur`) | Gets profile info of an Instagram user |
+| `karaoke` (`sing`) | Searches for karaoke songs on YouTube |
+| `pinterest` (`pin`) | Searches wallpapers/pins from Pinterest |
 
-|General| usage |
-|----|--------|
-|Admins| Tags all the admins in a given group|
-|Help| Displays all the available commands of bot in the group|
-|Mods| Displays the moderator's contact info|
-|Profile| Displays a generated profile of the tagged/mentioned user|
-|Xp| Views the tagged user's xp|
+| General | Usage |
+| ------- | ----- |
+| `admins` | Tags all admins in a group |
+| `help` (`h`, `menu`) | Displays the help menu (`help1`–`help9`, `2help`) |
+| `hi` | Checks if the bot is up |
+| `info` | Displays bot uptime, group count, and command count |
+| `grouplink` (`invite`) | Sends the group invite link in DM (when enabled) |
+| `mods` (`owner`) | Displays the moderator's contact info |
+| `profile` (`p`, `pf`) | Displays the profile of the tagged/mentioned user |
+| `rank` (`stats`) | Displays the user's rank card and stats |
+| `rule` (`rules`) | Displays bot usage rules |
+| `support` (`sup`) | Sends support group info in DM |
+| `exp` (`xp`) | Views the tagged user's XP |
 
-|Fun| usage|
-|----|--------|
-|Triggered| Tag a photo while commanding, given image would be triggered XD|
-|Chess| Launches a game of chess straight in the group chat, YES THIS IS THE FUTURE! EMBRACE IT!|
-| Reaction  | React using Pat,Hug, ... |
-| Ship      | Ship People              |
-| Triggered | Triggered Sticker        |
-| Why       | Asks you a why question  |
-| Chat      | Chats with user in group |
+| Fun | Usage |
+| --- | ----- |
+| `trigger` | Creates a triggered sticker from a tagged/quoted image or profile picture |
+| `akatsuki` (`aka`) | Creates an Akatsuki sticker from an image or profile picture |
+| `gay` | Creates a rainbow overlay sticker from an image or profile picture |
+| `react` (`r`, `pat`, `hug`, ...) | Sends anime reaction GIFs |
+| `ship` | Ships two users with compatibility percentage |
+| `marry` | Sends a marriage celebration GIF for tagged users |
+| `question` | Asks you a random question |
+| `chat` (`bot`) | Chats with the bot in a group |
+| `tengen` (`uzui`) | Chats in character as Tengen Uzui |
+| `advice` / `fact` / `joke` / `quote` | Sends random advice, facts, jokes, or quotes |
+| `truth` / `dare` | Gives a random truth or dare prompt |
+| `circle` / `jail` / `rip` / `trash` / `wanted` | Generates fun image edits from an image or profile picture |
+| `gamble` (`gr`) | Plays a coin-direction gamble game |
+| `meme` (`m`) | Sends a random meme from Reddit |
 
-|Misc| usage|
-|----|--------|
-|Hi| Oi Oi Oi!|
-|Retrieve| Retrieve viewOnceMessage WhatsApp Message|
+| Games | Usage |
+| ----- | ----- |
+| `chess` | Launches a game of chess straight in the group chat |
 
-|Moderation| usage|
-|----|--------|
-|Activate| Activates certain bot features in a group chat|
-|Deactivate| Deactivates certain bot features in a group chat|
-|Delete| Deletes the quoted message, admin only feature|
-|Everyone| Tags all participants of the given group|
-|Promote| Promotes the tagged user as a admin on group chat, can be executed only if the one commanding is group admin|
-|Demote| Demotes the tagged user as a standard participant from an admin if he's one. Can work only when commanding user is himself a group admin|
-|Remove| Removes the tagged user from the group, can only work if the bot is an admin and the one commanding this tool|
+| Moderation | Usage |
+| ---------- | ----- |
+| `activate` (`act`) | Activates group features (`events`, `mod`, `safe`, `nsfw`, `cmd`, `invitelink`) |
+| `deactivate` (`deact`) | Deactivates group features |
+| `add` | Adds a participant to the group by phone number |
+| `antivirtex` (`antiv`) | Sends a spacing message to clear/cooldown chat |
+| `close` / `open` | Locks or unlocks group messaging for non-admins |
+| `delete` (`del`) | Deletes the bot's quoted message (admin only) |
+| `everyone` (`all`, `ping`) | Tags all participants in the group |
+| `groupchange` (`gset`) | Updates the group subject or description |
+| `promote` / `demote` | Promotes or demotes tagged users in the group |
+| `purge` | Removes all members from the group (group owner only) |
+| `remove` (`kick`, `boom`) | Removes tagged users from the group |
+| `revoke` | Revokes the group invite link |
 
-|Nsfw| usage|
-|----|--------|
-|Nsfw-neko| Sends you random nsfw neko image|
-|Nsfw-waifu| Sends you random nsfw waifu image|
-|Trapped-waifu| Sends you random nsfw trapped waifu image|
+| NSFW | Usage |
+| ---- | ----- |
+| `nsfwneko` (`nneko`) | Sends a random NSFW neko image (requires `activate nsfw`) |
+| `nsfwwaifu` (`nwaifu`) | Sends a random NSFW waifu image |
+| `nsfwkitsune` (`nkitsune`) | Sends a random NSFW kitsune image |
+| `nsfwpaper` (`npaper`) | Sends NSFW artwork by category (`yuri`, `lewdkemo`, `hentai`, `erofeet`, `tits`, `trap`) |
+| `anal` / `blowjob` / `maid` / `masturbation` / `pussy` / `thighs` | Sends category-specific NSFW media |
+| `hsearch` (`hs`) / `nhentai` (`nh`) / `rhentai` (`rh`) | Searches doujin metadata or generates a preview PDF |
 
-|Utils| usage|
-|----|--------|
-|Blur| Blurs the tagged image or the pfp of the user's commanding it|
-|Sticker| Converts the given gif/image into a webp sticker|
-|Subred| A random subreddit post based on the specified search would be fetched. (Sometimes nsfw posts can too be fetched so be careful)|
-|Steal| Steals the given sticker (This command is under development)|
+| Utils | Usage |
+| ----- | ----- |
+| `attp` (`ap`) | Creates an animated rainbow text sticker |
+| `blur` | Blurs the tagged image or profile picture |
+| `doggo` / `kitten` | Sends a random dog or cat image |
+| `getgif` (`gif`) | Searches for a GIF by keyword |
+| `google` (`g`, `search`) | Searches the web (`GOOGLE_API_KEY` + `GOOGLE_CX` optional; falls back to DuckDuckGo/Wikipedia) |
+| `ppcouple` (`pp`) | Sends matching anime profile picture pairs |
+| `retrieve` | Retrieves a quoted `viewOnceMessage` image or video |
+| `screenshot` (`ss`) | Captures a screenshot of a public URL |
+| `space` | Shows astronaut space info |
+| `steal` (`take`) | Re-packs a quoted sticker with custom pack/author metadata |
+| `sticker` (`s`) | Converts a tagged/quoted image or video into a WebP sticker |
+| `stickerserach` (`stickersearch`) | Searches and converts a GIF/sticker into a WhatsApp sticker |
+| `subred` (`sr`, `reddit`) | Fetches a random post from a specified subreddit |
+| `trandinggoogle` (`trendinggoogle`) / `trandingyt` (`trendingyt`) | Shows trending Google searches or YouTube videos by country |
+| `translate` (`tr`) | Translates text to the given language code |
+| `wikipedia` (`wiki`) | Fetches a Wikipedia summary for a query |
 
-|Weeb| usage|
-|----|--------|
-|Kitsune| Sends you random kitsune image|
-|Loli| Sends you random anime loli image|
-|Megumin-paper| Sends you random Megumin (From Konosuba) image|
-|Neko| Sends you random anime neko image|
-|Rpaper| Sends you random anime wallpaper|
-|Shinobu-paper| Sends you random Shinobu Oshino (From Bakemonogatari) image|
-|Waifu| Sends you random anime waifu image|
+| Weeb | Usage |
+| ---- | ----- |
+| `anime` (`ani`) / `manga` (`mnga`) | Fetches anime or manga details from MyAnimeList / AniList |
+| `animepaper` (`apaper`) | Sends anime art (`holo`, `fox_girl`, `kemonomimi`, `feet`) |
+| `animequote` (`aq`) | Sends a random anime quote or quote by character |
+| `ameme` | Sends a random anime meme |
+| `character` (`chara`) / `genshincharacter` (`gchara`) | Fetches anime or Genshin Impact character info |
+| `crossplay` (`cp`) | Sends a random cosplay image |
+| `haigusha` (`hg`) / `infowaifu` | Sends a random anime character with profile details |
+| `kitsune` (`foxgirl`) / `neko` (`catgirl`) / `waifu` (`wife`) | Sends random anime character images |
+| `pokemon` (`pkmn`) | Fetches Pokédex stats and artwork for a Pokémon |
+| `recommend` (`reco`) | Recommends currently airing anime |
+| `rpaper` / `wallpaper` (`wpaper`) | Sends random or searched anime wallpapers |
 
-|Dev| usage|
-|----|--------|
-|Disable| Disables the specified bot command from being used in a group chat|
-|Enable| Enables the specified bot command so that it can be used again in a group chat|
-|Eval| Evaluates JavaScript|
-|Google| Searches the given title in google (GOOGLE_API_KEY required to perform this activity)| 
-|Ban| Bans the given user from using the bot|
-|Unban| Unbans the given user, after this he/she can use the bot again|
-|Status| Updates status u like|
+| Logo | Usage |
+| ---- | ----- |
+| `blackpink`, `box`, `candy`, `christmas`, `crack`, `deepsea`, `devil`, `fiction`, `foggywindow`, `glitch`, `graffitiart`, `harrypotter`, `horror`, `metaldark`, `thunder`, `transformer` | Renders styled PNG logos from your text |
 
-| Bot      | usage                                 |
-| -------- | ------------------------------------- |
-| Entropy  | Gives you info about the Entropy Bot  |
-| Guide    | List of Guides to Use and Deploy Kaoi |
-| Infinity | Gives you info about the Infinity Bot |
-| Kaoi     | Gives you info about the Kaoi Bot     |
-| Void     | Gives you info about the Void Bot     |
+| Coding | Usage |
+| ------ | ----- |
+| `github` (`gh`) | Sends GitHub user or repository info |
 
-| Config  | usage                       |
-| ------- | --------------------------- |
-| Enable  | Enables a command globally  |
-| Disable | Disables a command globally |
+| Educative | Usage |
+| --------- | ----- |
+| `brainly` (`br`) | Searches answers/summaries for a question |
+| `calculator` (`calc`) | Evaluates mathematical expressions |
+| `crypto` (`cr`, `coins`) | Fetches cryptocurrency prices |
+| `element` (`e`) | Shows periodic table details for an element |
+| `ip` (`iplookup`) | Looks up geolocation info for an IP address |
+| `trivia` (`t`) | Sends a trivia question (`easy` / `medium` / `hard`) |
+| `urbandictionary` (`ud`) | Fetches Urban Dictionary definitions |
+| `weather` (`wthr`) / `weather2` | Sends weather report for a place |
 
-| Educative | usage                   |
-| --------- | ----------------------- |
-| Crypto    | Sends you crypto values |
-| github | sends github account and repo link |
-| weather | sends you weather report of a place|
-| calculator | calculates equations |
-  
-and more...
+| Dev | Usage |
+| --- | ----- |
+| `ban` / `unban` | Bans or unbans tagged users from using the bot (`MODS` only) |
+| `broadcast` (`bc`) | Broadcasts an announcement to all active groups (`MODS` only) |
+| `disable` / `enable` | Globally disables or re-enables a bot command (`MODS` only) |
+| `eval` | Evaluates JavaScript (`MODS` only) |
+| `join` / `leave` | Joins a group by invite link or leaves the current group (`MODS` only) |
+| `setprefix` | Updates the bot command prefix at runtime (`MODS` only) |
+| `status` | Posts text, image, or video to WhatsApp status (`MODS` only) |
 
 ---
 
